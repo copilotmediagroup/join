@@ -1,40 +1,105 @@
 import {
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+
+import {
   Bell,
   CalendarDays,
   ChevronDown,
   ChevronRight,
   Compass,
   Home,
+  LogOut,
   Map,
-  MapPin,
   MessageCircle,
   Plus,
   Search,
+  Settings,
   UserRound,
   Zap,
 } from 'lucide-react'
 
-import { AppShell } from '../components/layout/AppShell'
-import { PlanSection } from '../components/discovery/PlanSection'
+import {
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
 
 import {
-  laterTodayPlans,
-  rightNowPlans,
-  tomorrowPlans,
-} from '../data/mockData'
+  AppShell,
+} from '../components/layout/AppShell'
+
+
+import { useAuth } from '../features/auth/useAuth'
+import { useUserLocation } from '../features/location/hooks/useUserLocation'
+import { CityPicker } from '../features/location/components/CityPicker'
+
+import { CityTimelineRail } from '../features/location/components/CityTimelineRail'
+
+import {
+  CityTimeline,
+  type TimelineFilter,
+} from '../features/plans/components/CityTimeline'
 
 import './App.css'
 
 const navItems = [
-  { label: 'Home', icon: Home, active: true },
-  { label: 'Explore', icon: Compass },
-  { label: 'Map', icon: Map },
-  { label: "I'm Down", icon: Zap },
-  { label: 'My Plans', icon: CalendarDays },
-  { label: 'Messages', icon: MessageCircle },
-  { label: 'Notifications', icon: Bell, badge: '3' },
-  { label: 'Profile', icon: UserRound },
+  {
+    label: 'Home',
+    icon: Home,
+    path: '/',
+  },
+  {
+    label: 'Explore',
+    icon: Compass,
+    path: '/explore',
+  },
+  {
+    label: 'Map',
+    icon: Map,
+    path: '/map',
+  },
+  {
+    label: "I'm Down",
+    icon: Zap,
+    path: '/down',
+  },
+  {
+    label: 'My Plans',
+    icon: CalendarDays,
+    path: '/my-plans',
+  },
+  {
+    label: 'Messages',
+    icon: MessageCircle,
+    path: '/messages',
+  },
+  {
+    label: 'Notifications',
+    icon: Bell,
+    path: '/notifications',
+    badge: '3',
+  },
+  {
+    label: 'Profile',
+    icon: UserRound,
+    path: '/profile',
+  },
 ]
+
+const timelineFilters:
+  TimelineFilter[] = [
+    'All',
+    'Today',
+    'Tonight',
+    'This Weekend',
+    'Sports',
+    'Outdoors',
+    'Food & Drinks',
+    'Music',
+    'Games',
+  ]
 
 const groups = [
   ['🏀', 'Tampa Hoopers', '128 members'],
@@ -42,98 +107,251 @@ const groups = [
   ['🌴', 'Weekend Warriors', '54 members'],
 ]
 
-const people = [
-  [
-    'https://i.pravatar.cc/160?img=32',
-    'Jasmine',
-    '2 mutual plans',
-  ],
-  [
-    'https://i.pravatar.cc/160?img=12',
-    'Marcus',
-    '3 mutual plans',
-  ],
-  [
-    'https://i.pravatar.cc/160?img=47',
-    'Aaliyah',
-    '1 mutual plan',
-  ],
-  [
-    'https://i.pravatar.cc/160?img=11',
-    'Chris',
-    '2 mutual plans',
-  ],
-]
-
-const trending = [
-  {
-    rank: '1',
-    title: 'Sunset Yacht Party',
-    meta: '42 joined',
-    image:
-      'https://images.unsplash.com/photo-1540946485063-a40da27545f8?auto=format&fit=crop&w=240&q=80',
-  },
-  {
-    rank: '2',
-    title: 'Pickleball Tournament',
-    meta: '36 joined',
-    image:
-      'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=240&q=80',
-  },
-  {
-    rank: '3',
-    title: 'Comedy Night',
-    meta: '29 joined',
-    image:
-      'https://images.unsplash.com/photo-1585699324551-f6c309eedeca?auto=format&fit=crop&w=240&q=80',
-  },
-]
-
 export default function App() {
+  const navigate =
+    useNavigate()
+
+  const routeLocation =
+    useLocation()
+
+  const [
+    activeFilter,
+    setActiveFilter,
+  ] =
+    useState<TimelineFilter>(
+      'All',
+    )
+
+  const {
+    user,
+    signOut,
+  } = useAuth()
+
+  const [
+    accountMenuOpen,
+    setAccountMenuOpen,
+  ] = useState(false)
+
+  const accountMenuRef =
+    useRef<HTMLDivElement | null>(
+      null,
+    )
+
+  const displayName =
+    typeof user?.user_metadata
+      ?.display_name === 'string'
+      && user.user_metadata
+        .display_name.trim()
+      ? user.user_metadata
+          .display_name.trim()
+      : 'JOIN Member'
+
+  const avatarUrl =
+    typeof user?.user_metadata
+      ?.avatar_url === 'string'
+      && user.user_metadata
+        .avatar_url.trim()
+      ? user.user_metadata
+          .avatar_url.trim()
+      : null
+
+  const avatarInitial =
+    displayName
+      .charAt(0)
+      .toUpperCase()
+
+  useEffect(() => {
+    if (!accountMenuOpen) {
+      return
+    }
+
+    const handleOutsideClick = (
+      event: MouseEvent,
+    ) => {
+      if (
+        accountMenuRef.current
+        && !accountMenuRef.current
+          .contains(
+            event.target as Node,
+          )
+      ) {
+        setAccountMenuOpen(false)
+      }
+    }
+
+    const handleEscape = (
+      event: KeyboardEvent,
+    ) => {
+      if (event.key === 'Escape') {
+        setAccountMenuOpen(false)
+      }
+    }
+
+    document.addEventListener(
+      'mousedown',
+      handleOutsideClick,
+    )
+
+    document.addEventListener(
+      'keydown',
+      handleEscape,
+    )
+
+    return () => {
+      document.removeEventListener(
+        'mousedown',
+        handleOutsideClick,
+      )
+
+      document.removeEventListener(
+        'keydown',
+        handleEscape,
+      )
+    }
+  }, [
+    accountMenuOpen,
+  ])
+
+  const handleSignOut =
+    async () => {
+      const {
+        error,
+      } = await signOut()
+
+      if (error) {
+        window.alert(
+          error.message,
+        )
+        return
+      }
+
+      window.localStorage.removeItem(
+        'join-location',
+      )
+
+      setAccountMenuOpen(false)
+
+      navigate(
+        '/signin',
+        {
+          replace: true,
+        },
+      )
+    }
+
+
+  const userLocation =
+    useUserLocation()
+
+  const {
+    location,
+    saving: locationSaving,
+    chooseCity,
+  } = userLocation
+
+  const shellPath =
+    routeLocation.pathname
+
+  const isDiscoveryPath =
+    shellPath === '/'
+    || shellPath === '/explore'
+    || shellPath === '/down'
+
+  const timelineFilter:
+    TimelineFilter =
+      shellPath === '/down'
+        ? 'Today'
+        : activeFilter
+
+  const shellFeature =
+    shellPath === '/map'
+      ? {
+          eyebrow: 'LIVE MAP',
+          title: `Explore ${location.city}`,
+          description:
+            'The live map experience will surface local plans spatially while keeping your JOIN navigation and city context in place.',
+          icon: Map,
+        }
+      : shellPath === '/messages'
+        ? {
+            eyebrow: 'MESSAGES',
+            title: 'Your conversations',
+            description:
+              'Plan conversations and direct messages will live here without taking you out of the JOIN experience.',
+            icon: MessageCircle,
+          }
+        : shellPath === '/notifications'
+          ? {
+              eyebrow: 'NOTIFICATIONS',
+              title: 'Stay in the loop',
+              description:
+                'Plan updates, requests, reminders, and connection activity will appear here.',
+              icon: Bell,
+            }
+          : shellPath === '/groups'
+            ? {
+                eyebrow: 'GROUPS',
+                title: 'Your communities',
+                description:
+                  'Discover, join, create, and manage local groups from one place.',
+                icon: Compass,
+              }
+            : shellPath === '/pro'
+              ? {
+                  eyebrow: 'JOIN+ PRO',
+                  title: 'Unlock more of JOIN',
+                  description:
+                    'Premium timeline access and advanced city discovery will live here.',
+                  icon: Zap,
+                }
+              : null
+
+
   return (
     <AppShell>
       <header className="topbar">
         <div className="brand-zone">
-          <div
+          <button
+            type="button"
             className="wordmark"
-            aria-label="JOIN"
+            onClick={() =>
+              navigate('/')
+            }
+            aria-label="JOIN home"
           >
-            <span className="letter-j">J</span>
-
+            <span>J</span>
             <span className="join-o">
               <i />
             </span>
-
-            <span className="letter-i">I</span>
-            <span className="letter-n">N</span>
-          </div>
-
-          <button
-            type="button"
-            className="location-button"
-          >
-            <MapPin size={15} />
-            Tampa, FL
-            <ChevronDown size={13} />
+            <span>IN</span>
           </button>
+          {location && (
+            <CityPicker
+              city={location.city}
+              state={location.state}
+              saving={locationSaving}
+              onSelect={chooseCity}
+            />
+          )}
         </div>
 
         <div className="topbar-center">
-          <button
-            type="button"
-            className="global-search"
-          >
+          <div className="global-search">
             <Search size={17} />
+
             <span>
               Search for activities, people, or places
             </span>
-          </button>
+          </div>
         </div>
 
         <div className="topbar-actions">
           <button
             type="button"
             className="create-plan"
+            onClick={() =>
+              navigate('/plans/new')
+            }
           >
             <Plus size={18} />
             Create a Plan
@@ -143,6 +361,9 @@ export default function App() {
             type="button"
             className="icon-button"
             aria-label="Messages"
+            onClick={() =>
+              navigate('/messages')
+            }
           >
             <MessageCircle size={19} />
           </button>
@@ -151,24 +372,117 @@ export default function App() {
             type="button"
             className="icon-button notification-icon"
             aria-label="Notifications"
+            onClick={() =>
+              navigate('/notifications')
+            }
           >
             <Bell size={19} />
-            <span>3</span>
+
+            <span className="notification-count">
+              3
+            </span>
           </button>
 
-          <button
-            type="button"
-            className="profile-button"
+          <div
+            className="account-menu"
+            ref={accountMenuRef}
           >
-            <img
-              src="https://i.pravatar.cc/100?img=68"
-              alt=""
-            />
+            <button
+              type="button"
+              className="profile-button"
+              aria-haspopup="menu"
+              aria-expanded={
+                accountMenuOpen
+              }
+              onClick={() =>
+                setAccountMenuOpen(
+                  (open) => !open,
+                )
+              }
+            >
+              {avatarUrl ? (
+                <img
+                  src={avatarUrl}
+                  alt={displayName}
+                />
+              ) : (
+                <span className="profile-avatar-fallback">
+                  {avatarInitial}
+                </span>
+              )}
 
-            <span>Tony</span>
+              <span className="profile-button-name">
+                {displayName}
+              </span>
 
-            <ChevronDown size={14} />
-          </button>
+              <ChevronDown
+                size={14}
+                className={
+                  accountMenuOpen
+                    ? 'account-chevron is-open'
+                    : 'account-chevron'
+                }
+              />
+            </button>
+
+            {accountMenuOpen && (
+              <div
+                className="account-dropdown"
+                role="menu"
+              >
+                <div className="account-dropdown-identity">
+                  <strong>
+                    {displayName}
+                  </strong>
+
+                  <span>
+                    {user?.email
+                      ?? 'JOIN account'}
+                  </span>
+                </div>
+
+                <div className="account-dropdown-divider" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setAccountMenuOpen(false)
+                    navigate('/profile')
+                  }}
+                >
+                  <UserRound size={16} />
+                  Profile
+                </button>
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setAccountMenuOpen(false)
+                    navigate('/account')
+                  }}
+                >
+                  <Settings size={16} />
+                  Account Settings
+                </button>
+
+                <div className="account-dropdown-divider" />
+
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="account-dropdown-signout"
+                  onClick={() => {
+                    void handleSignOut()
+                  }}
+                >
+                  <LogOut size={16} />
+                  Sign Out
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </header>
 
@@ -179,19 +493,27 @@ export default function App() {
               ({
                 label,
                 icon: Icon,
-                active,
+                path,
                 badge,
               }) => (
                 <button
                   type="button"
                   key={label}
                   className={`sidebar-link ${
-                    active ? 'is-active' : ''
+                    routeLocation.pathname
+                      === path
+                      ? 'is-active'
+                      : ''
                   }`}
+                  onClick={() =>
+                    navigate(path)
+                  }
                 >
                   <Icon size={18} />
 
-                  <span>{label}</span>
+                  <span>
+                    {label}
+                  </span>
 
                   {badge && (
                     <span className="sidebar-badge">
@@ -206,25 +528,40 @@ export default function App() {
           <div className="sidebar-divider" />
 
           <div className="sidebar-section-heading">
-            <span>MY GROUPS</span>
+            <span>
+              MY GROUPS
+            </span>
+
             <Plus size={15} />
           </div>
 
           <div className="group-list">
             {groups.map(
-              ([emoji, name, count]) => (
+              ([
+                emoji,
+                name,
+                count,
+              ]) => (
                 <button
                   type="button"
                   className="group-row"
                   key={name}
+                  onClick={() =>
+                    navigate('/groups')
+                  }
                 >
                   <div className="group-icon">
                     {emoji}
                   </div>
 
                   <div>
-                    <strong>{name}</strong>
-                    <span>{count}</span>
+                    <strong>
+                      {name}
+                    </strong>
+
+                    <span>
+                      {count}
+                    </span>
                   </div>
                 </button>
               ),
@@ -234,6 +571,9 @@ export default function App() {
           <button
             type="button"
             className="view-groups"
+            onClick={() =>
+              navigate('/groups')
+            }
           >
             View all groups
           </button>
@@ -253,7 +593,12 @@ export default function App() {
               and boost your plans.
             </p>
 
-            <button type="button">
+            <button
+              type="button"
+              onClick={() =>
+                navigate('/pro')
+              }
+            >
               Upgrade Now
             </button>
           </div>
@@ -266,251 +611,137 @@ export default function App() {
               Privacy
             </div>
 
-            <div>© 2026 JOIN</div>
+            <div>
+              © 2026 JOIN
+            </div>
           </footer>
         </aside>
 
         <main className="main-content">
-          <section className="discovery-header">
-            <h1>
-              What’s happening in{' '}
-              <span>Tampa</span>
-            </h1>
+          {isDiscoveryPath ? (
+            <>
+              <section className="discovery-header">
+                <h1>
+                  {shellPath === '/explore'
+                    ? 'Explore '
+                    : shellPath === '/down'
+                      ? "I'm Down in "
+                      : 'What’s happening in '}
+                  <span>
+                    {location.city}
+                  </span>
+                </h1>
 
-            <p>
-              Real people. Real plans.
-              Real connections.
-            </p>
-          </section>
+                <p>
+                  {shellPath === '/down'
+                    ? 'Plans happening today. Find something and join in.'
+                    : shellPath === '/explore'
+                      ? 'Discover what your city is doing next.'
+                      : 'Real people. Real plans. Real connections.'}
+                </p>
+              </section>
 
-          <div className="filters">
-            {[
-              'All',
-              'Today',
-              'Tonight',
-              'This Weekend',
-              'Sports',
-              'Outdoors',
-              'Food & Drinks',
-              'Music',
-              'Games',
-            ].map((label, index) => (
-              <button
-                type="button"
-                key={label}
-                className={
-                  index === 0 ? 'is-active' : ''
+              <div className="filters">
+                {timelineFilters.map(
+                  (label) => (
+                    <button
+                      type="button"
+                      key={label}
+                      className={
+                        timelineFilter
+                          === label
+                          ? 'is-active'
+                          : ''
+                      }
+                      onClick={() => {
+                        if (
+                          shellPath
+                          === '/down'
+                        ) {
+                          navigate('/')
+                        }
+
+                        setActiveFilter(
+                          label,
+                        )
+                      }}
+                    >
+                      {label}
+                    </button>
+                  ),
+                )}
+
+                <button
+                  type="button"
+                  className="filter-more"
+                  aria-label="Explore JOIN"
+                  onClick={() => {
+                    navigate(
+                      '/explore',
+                    )
+                  }}
+                >
+                  <ChevronRight
+                    size={15}
+                  />
+                </button>
+              </div>
+
+              <CityTimeline
+                city={location.city}
+                state={location.state}
+                filter={
+                  timelineFilter
                 }
-              >
-                {label}
-              </button>
-            ))}
+              />
+            </>
+          ) : shellFeature ? (
+            <section className="shell-feature-view">
+              <div className="shell-feature-icon">
+                <shellFeature.icon
+                  size={26}
+                />
+              </div>
 
-            <button
-              type="button"
-              className="filter-more"
-            >
-              <ChevronRight size={15} />
-            </button>
-          </div>
+              <span className="shell-feature-eyebrow">
+                {shellFeature.eyebrow}
+              </span>
 
-          <PlanSection
-            title="RIGHT NOW"
-            subtitle="Nearby plans happening live"
-            plans={rightNowPlans}
-            live
-          />
+              <h1>
+                {shellFeature.title}
+              </h1>
 
-          <PlanSection
-            title="LATER TODAY"
-            subtitle="Plans you can still join"
-            plans={laterTodayPlans}
-          />
+              <p>
+                {shellFeature.description}
+              </p>
 
-          <PlanSection
-            title="TOMORROW"
-            subtitle="Plan ahead and make it happen"
-            plans={tomorrowPlans}
-          />
+              <div className="shell-feature-status">
+                <i />
+                JOIN shell active
+              </div>
+            </section>
+          ) : (
+            <section className="shell-feature-view">
+              <span className="shell-feature-eyebrow">
+                JOIN
+              </span>
+
+              <h1>
+                Continue exploring
+              </h1>
+
+              <p>
+                Choose an area from the navigation.
+              </p>
+            </section>
+          )}
         </main>
 
         <aside className="right-rail">
-          <section className="rail-card map-card">
-            <div className="rail-title">
-              <span className="join-live-dot" />
-              LIVE MAP
-            </div>
-
-            <p>
-              See what’s happening around you
-            </p>
-
-            <div className="mock-map">
-              <div className="map-road road-1" />
-              <div className="map-road road-2" />
-              <div className="map-road road-3" />
-              <div className="map-road road-4" />
-              <div className="map-road road-5" />
-
-              <span className="map-label label-1">
-                WEST TAMPA
-              </span>
-
-              <span className="map-label label-2">
-                YBOR CITY
-              </span>
-
-              <span className="map-label label-3">
-                DOWNTOWN
-              </span>
-
-              <span className="map-label label-4">
-                HYDE PARK
-              </span>
-
-              <span className="map-label label-5">
-                SOUTH TAMPA
-              </span>
-
-              <span className="map-city">
-                Tampa
-              </span>
-
-              <span className="map-water" />
-
-              <i className="pin p1" />
-              <i className="pin p2" />
-              <i className="pin p3" />
-              <i className="pin p4" />
-              <i className="pin p5" />
-              <i className="pin p6" />
-              <i className="pin p7" />
-
-              <span className="you-marker">
-                <i />
-              </span>
-
-              <div className="map-controls">
-                <button type="button">+</button>
-                <button type="button">−</button>
-                <button type="button">◎</button>
-              </div>
-
-              <div className="nearby-people">
-                <div className="avatar-stack">
-                  <img
-                    src="https://i.pravatar.cc/60?img=11"
-                    alt=""
-                  />
-                  <img
-                    src="https://i.pravatar.cc/60?img=12"
-                    alt=""
-                  />
-                  <img
-                    src="https://i.pravatar.cc/60?img=13"
-                    alt=""
-                  />
-                  <img
-                    src="https://i.pravatar.cc/60?img=14"
-                    alt=""
-                  />
-                </div>
-
-                <span>
-                  +46 people active nearby
-                </span>
-              </div>
-            </div>
-          </section>
-
-          <section className="rail-card trending-card">
-            <div className="rail-title">
-              🔥 TRENDING PLANS
-            </div>
-
-            <p>
-              Popular plans this week
-            </p>
-
-            {trending.map(
-              ({
-                rank,
-                title,
-                meta,
-                image,
-              }) => (
-                <div
-                  className="trending-row"
-                  key={title}
-                >
-                  <span className="trend-rank">
-                    {rank}
-                  </span>
-
-                  <img
-                    className="trend-thumb"
-                    src={image}
-                    alt=""
-                  />
-
-                  <div>
-                    <strong>{title}</strong>
-                    <span>{meta}</span>
-                  </div>
-
-                  <em>🔥 Hot</em>
-                </div>
-              ),
-            )}
-
-            <button
-              type="button"
-              className="rail-link"
-            >
-              View all trending
-            </button>
-          </section>
-
-          <section className="rail-card people-card">
-            <div className="rail-title">
-              PEOPLE YOU MAY KNOW
-            </div>
-
-            <p>
-              Connect with awesome people
-            </p>
-
-            <div className="people-grid">
-              {people.map(
-                ([avatar, name, mutual]) => (
-                  <div
-                    className="person"
-                    key={name}
-                  >
-                    <img
-                      src={avatar}
-                      alt=""
-                    />
-
-                    <strong>{name}</strong>
-
-                    <span>{mutual}</span>
-
-                    <button type="button">
-                      Connect
-                    </button>
-                  </div>
-                ),
-              )}
-            </div>
-
-            <button
-              type="button"
-              className="rail-link"
-            >
-              View more people
-            </button>
-          </section>
+          <CityTimelineRail
+            city={location.city}
+            state={location.state}
+          />
         </aside>
       </div>
     </AppShell>

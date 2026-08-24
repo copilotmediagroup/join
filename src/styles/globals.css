@@ -61,3 +61,160 @@ a {
 ::selection {
   background: rgba(123, 63, 242, 0.35);
 }
+
+.feature-page-shell {
+  min-height: 100vh;
+
+  display: grid;
+  place-items: center;
+
+  padding: 30px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(111, 65, 225, .10),
+      transparent 32%
+    ),
+    #07090d;
+}
+
+.feature-page-card {
+  width: min(560px, 100%);
+
+  padding: 34px;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18,23,31,.96),
+      rgba(12,16,22,.96)
+    );
+
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.32);
+}
+
+.feature-page-icon {
+  width: 50px;
+  height: 50px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 13px;
+
+  color: #aa74ff;
+
+  background:
+    rgba(123,63,242,.10);
+
+  border:
+    1px solid rgba(123,63,242,.16);
+}
+
+.feature-page-eyebrow {
+  color: #a76eff;
+
+  font-size: 9px;
+
+  font-weight: 750;
+
+  letter-spacing: .13em;
+}
+
+.feature-page-card h1 {
+  margin:
+    9px 0 7px;
+
+  font-size: 28px;
+
+  letter-spacing: -.035em;
+}
+
+.feature-page-card p {
+  margin: 0;
+
+  color:
+    rgba(255,255,255,.48);
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+.feature-page-status {
+  margin-top: 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color:
+    rgba(255,255,255,.48);
+
+  font-size: 9px;
+}
+
+.feature-page-status span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #54d573;
+
+  box-shadow:
+    0 0 0 4px rgba(84,213,115,.08);
+}
+
+.feature-page-back {
+  width: max-content;
+
+  margin-top: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #b37aff;
+
+  font-size: 10px;
+}
+
+.wordmark-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.mock-map {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  text-align: initial;
+}
+
+.trending-button {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.person-avatar-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+}

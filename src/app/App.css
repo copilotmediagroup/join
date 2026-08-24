@@ -2488,3 +2488,3294 @@ button:focus-visible {
     height: 31px;
   }
 }
+
+/* =========================================================
+   JOIN CITY TIMELINE PICKER
+   ========================================================= */
+
+.city-picker {
+  position: relative;
+  z-index: 150;
+}
+
+.city-picker .location-button {
+  cursor: pointer;
+}
+
+.city-picker .location-button > span {
+  white-space: nowrap;
+}
+
+.city-picker-panel {
+  position: absolute;
+
+  z-index: 250;
+
+  width: 348px;
+
+  top: calc(100% + 12px);
+  left: -12px;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(255,255,255,.10);
+
+  border-radius: 15px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18,23,31,.985),
+      rgba(10,14,20,.985)
+    );
+
+  box-shadow:
+    0 25px 70px rgba(0,0,0,.48),
+    inset 0 1px rgba(255,255,255,.025);
+
+  backdrop-filter:
+    blur(24px)
+    saturate(150%);
+
+  -webkit-backdrop-filter:
+    blur(24px)
+    saturate(150%);
+}
+
+.city-picker-heading {
+  min-height: 66px;
+
+  padding:
+    13px
+    14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom:
+    1px solid rgba(255,255,255,.055);
+}
+
+.city-picker-heading > div {
+  display: grid;
+  gap: 3px;
+}
+
+.city-picker-heading strong {
+  color:
+    rgba(255,255,255,.94);
+
+  font-size: 12.5px;
+}
+
+.city-picker-heading span {
+  color:
+    rgba(255,255,255,.42);
+
+  font-size: 9px;
+}
+
+.city-picker-heading button {
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color:
+    rgba(255,255,255,.48);
+}
+
+.city-picker-heading button:hover {
+  color: white;
+
+  background:
+    rgba(255,255,255,.05);
+}
+
+.city-picker-search {
+  height: 44px;
+
+  margin:
+    12px
+    12px
+    8px;
+
+  padding:
+    0
+    11px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  border-radius: 9px;
+
+  background:
+    rgba(255,255,255,.035);
+
+  color:
+    rgba(255,255,255,.40);
+}
+
+.city-picker-search:focus-within {
+  border-color:
+    rgba(132,78,246,.58);
+
+  box-shadow:
+    0 0 0 3px
+    rgba(113,60,230,.10);
+}
+
+.city-picker-search input {
+  min-width: 0;
+  flex: 1;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  color: white;
+
+  font-size: 11.5px;
+}
+
+.city-picker-search input::placeholder {
+  color:
+    rgba(255,255,255,.30);
+}
+
+.city-current {
+  min-height: 31px;
+
+  margin:
+    0
+    12px
+    8px;
+
+  padding:
+    0
+    7px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color:
+    rgba(255,255,255,.35);
+
+  font-size: 8.5px;
+}
+
+.city-current svg {
+  color: #a36aff;
+}
+
+.city-current strong {
+  margin-left: auto;
+
+  color:
+    rgba(255,255,255,.70);
+
+  font-size: 9px;
+}
+
+.city-results {
+  max-height: 325px;
+
+  overflow-y: auto;
+
+  padding:
+    2px
+    8px
+    8px;
+}
+
+.city-result {
+  width: 100%;
+  min-height: 49px;
+
+  padding:
+    6px
+    8px;
+
+  display: grid;
+  grid-template-columns:
+    34px
+    1fr
+    auto;
+
+  align-items: center;
+  gap: 9px;
+
+  border: 0;
+
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: inherit;
+
+  text-align: left;
+
+  transition:
+    background 120ms ease,
+    transform 120ms ease;
+}
+
+.city-result:hover {
+  background:
+    rgba(255,255,255,.052);
+}
+
+.city-result:active {
+  transform:
+    scale(.985);
+}
+
+.city-result-pin {
+  width: 32px;
+  height: 32px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+
+  color: #b77cff;
+
+  background:
+    rgba(118,67,220,.10);
+}
+
+.city-result > div:nth-child(2) {
+  min-width: 0;
+
+  display: grid;
+  gap: 3px;
+}
+
+.city-result strong {
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.91);
+
+  font-size: 10.5px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.city-result span {
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 8.5px;
+}
+
+.city-selected-check {
+  color: #59d576;
+}
+
+.city-picker-hint {
+  min-height: 70px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 15px;
+
+  color:
+    rgba(255,255,255,.34);
+
+  font-size: 9.5px;
+
+  text-align: center;
+}
+
+.city-picker-footer {
+  min-height: 38px;
+
+  padding:
+    0
+    14px;
+
+  display: flex;
+  align-items: center;
+
+  border-top:
+    1px solid rgba(255,255,255,.05);
+
+  color:
+    rgba(255,255,255,.28);
+
+  font-size: 8.5px;
+}
+
+/* =========================================================
+   CITY-SCOPED TIMELINE
+   ========================================================= */
+
+.city-timeline-empty {
+  min-height: 470px;
+
+  margin-top: 7px;
+
+  padding: 52px 42px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border:
+    1px solid rgba(255,255,255,.07);
+
+  border-radius: 15px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(114,64,225,.095),
+      transparent 38%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16,21,28,.88),
+      rgba(11,15,20,.80)
+    );
+
+  text-align: center;
+}
+
+.city-timeline-empty-icon {
+  width: 57px;
+  height: 57px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+
+  color: #ac75ff;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(120,65,232,.16),
+      rgba(198,55,157,.08)
+    );
+
+  border:
+    1px solid rgba(137,75,246,.18);
+
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.035);
+}
+
+.city-timeline-empty-copy {
+  max-width: 470px;
+
+  margin-top: 19px;
+}
+
+.city-timeline-empty-copy > span {
+  color: #a76dff;
+
+  font-size: 9px;
+  font-weight: 750;
+
+  letter-spacing: .12em;
+}
+
+.city-timeline-empty-copy h2 {
+  margin:
+    8px
+    0
+    8px;
+
+  color:
+    rgba(255,255,255,.95);
+
+  font-size: 24px;
+
+  line-height: 1.15;
+
+  letter-spacing: -.035em;
+}
+
+.city-timeline-empty-copy p {
+  margin: 0;
+
+  color:
+    rgba(255,255,255,.45);
+
+  font-size: 11px;
+
+  line-height: 1.65;
+}
+
+.city-timeline-empty-actions {
+  margin-top: 22px;
+
+  display: flex;
+  gap: 9px;
+}
+
+.city-timeline-empty-actions button {
+  height: 38px;
+
+  padding:
+    0
+    14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border-radius: 8px;
+
+  font-size: 9.5px;
+  font-weight: 650;
+
+  transition:
+    transform 130ms ease,
+    filter 130ms ease,
+    background 130ms ease;
+}
+
+.city-timeline-empty-actions button:active {
+  transform: scale(.97);
+}
+
+.city-primary-action {
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  color: white;
+
+  background:
+    linear-gradient(
+      110deg,
+      #6638e9,
+      #9e38d8
+    );
+
+  box-shadow:
+    inset 0 1px rgba(255,255,255,.14),
+    0 7px 18px rgba(83,42,184,.16);
+}
+
+.city-primary-action:hover {
+  filter: brightness(1.07);
+}
+
+.city-secondary-action {
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  color:
+    rgba(255,255,255,.73);
+
+  background:
+    rgba(255,255,255,.035);
+}
+
+.city-secondary-action:hover {
+  color: white;
+
+  background:
+    rgba(255,255,255,.055);
+}
+
+.city-timeline-principles {
+  width: min(590px,100%);
+
+  margin-top: 43px;
+
+  padding-top: 21px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap: 8px;
+
+  border-top:
+    1px solid rgba(255,255,255,.055);
+}
+
+.city-timeline-principles > div {
+  min-width: 0;
+
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+
+  padding:
+    11px
+    8px;
+
+  color: #9965ee;
+}
+
+.city-timeline-principles span {
+  color:
+    rgba(255,255,255,.72);
+
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.city-timeline-principles small {
+  max-width: 150px;
+
+  color:
+    rgba(255,255,255,.33);
+
+  font-size: 8px;
+
+  line-height: 1.45;
+}
+
+.city-rail-card .rail-title svg {
+  color: #a16aff;
+}
+
+.city-rail-map {
+  min-height: 210px;
+
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 7px;
+
+  border-radius: 9px;
+
+  border:
+    1px solid rgba(255,255,255,.045);
+
+  background:
+    linear-gradient(
+      rgba(86,101,110,.10) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(86,101,110,.10) 1px,
+      transparent 1px
+    ),
+    radial-gradient(
+      circle at center,
+      rgba(85,64,219,.13),
+      transparent 34%
+    ),
+    #0d161c;
+
+  background-size:
+    28px 28px,
+    28px 28px,
+    auto,
+    auto;
+
+  color: #a46cff;
+}
+
+.city-rail-map strong {
+  color:
+    rgba(255,255,255,.90);
+
+  font-size: 17px;
+}
+
+.city-rail-map span {
+  color:
+    rgba(255,255,255,.36);
+
+  font-size: 8.5px;
+}
+
+.city-rail-placeholder {
+  min-height: 80px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+
+  background:
+    rgba(255,255,255,.018);
+
+  color:
+    rgba(255,255,255,.29);
+
+  font-size: 8.5px;
+}
+
+.city-rail-create {
+  width: 100%;
+  height: 35px;
+
+  border:
+    1px solid rgba(255,255,255,.075);
+
+  border-radius: 8px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      110deg,
+      #6637e6,
+      #9d37cf
+    );
+
+  font-size: 9px;
+  font-weight: 650;
+
+  transition:
+    transform 130ms ease,
+    filter 130ms ease;
+}
+
+.city-rail-create:hover {
+  filter: brightness(1.07);
+
+  transform: translateY(-1px);
+}
+
+.city-rail-create:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 900px) {
+  .city-timeline-empty {
+    min-height: 420px;
+
+    padding:
+      38px
+      20px;
+  }
+
+  .city-timeline-principles {
+    grid-template-columns: 1fr;
+  }
+
+  .city-timeline-empty-actions {
+    width: 100%;
+
+    flex-direction: column;
+  }
+
+  .city-timeline-empty-actions button {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   REAL SUPABASE CITY TIMELINE
+   ========================================================= */
+
+.real-city-timeline {
+  display: grid;
+  gap: 21px;
+}
+
+.real-timeline-section {
+  min-width: 0;
+}
+
+.real-timeline-heading {
+  min-height: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.real-timeline-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.real-timeline-heading svg {
+  color: #59d576;
+}
+
+.real-timeline-heading strong {
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+
+.real-timeline-heading span {
+  color: rgba(255,255,255,.38);
+  font-size: 8.8px;
+}
+
+.real-timeline-heading em {
+  color: rgba(255,255,255,.30);
+  font-size: 8px;
+  font-style: normal;
+}
+
+.real-timeline-grid {
+  margin-top: 7px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0,1fr)
+    );
+
+  gap: 10px;
+}
+
+.timeline-plan-card {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(255,255,255,.075);
+
+  border-radius: 11px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #121820,
+      #10151b
+    );
+
+  box-shadow:
+    0 2px 6px
+    rgba(0,0,0,.13);
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.timeline-plan-card:hover {
+  transform:
+    translateY(-3px);
+
+  border-color:
+    rgba(255,255,255,.14);
+
+  box-shadow:
+    0 10px 28px
+    rgba(0,0,0,.28);
+}
+
+.timeline-plan-image {
+  position: relative;
+
+  aspect-ratio:
+    16 / 8.2;
+
+  overflow: hidden;
+
+  background:
+    #131922;
+}
+
+.timeline-plan-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+}
+
+.timeline-plan-fallback {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+  align-content: center;
+
+  gap: 6px;
+
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(133,74,235,.21),
+      transparent 37%
+    ),
+    radial-gradient(
+      circle at 82% 80%,
+      rgba(214,69,126,.13),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #171d27,
+      #0e141c
+    );
+}
+
+.timeline-plan-fallback span {
+  font-size: 32px;
+}
+
+.timeline-plan-fallback strong {
+  color:
+    rgba(255,255,255,.42);
+
+  font-size: 9px;
+
+  letter-spacing: .08em;
+
+  text-transform: uppercase;
+}
+
+.timeline-time-badge {
+  position: absolute;
+
+  top: 7px;
+  left: 7px;
+
+  min-height: 20px;
+
+  padding: 0 7px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 5px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #8152f4,
+      #642fd7
+    );
+
+  color: white;
+
+  font-size: 8.5px;
+  font-weight: 720;
+
+  box-shadow:
+    0 2px 7px
+    rgba(0,0,0,.25);
+}
+
+.timeline-plan-body {
+  padding:
+    9px
+    9px
+    8px;
+}
+
+.timeline-plan-body h3 {
+  margin:
+    0
+    0
+    6px;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.94);
+
+  font-size: 12.2px;
+
+  font-weight: 650;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.timeline-plan-meta {
+  min-height: 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.43);
+
+  font-size: 8.8px;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.timeline-plan-meta.is-green {
+  color: #58d575;
+}
+
+.timeline-plan-meta i {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background:
+    currentColor;
+}
+
+.timeline-plan-footer {
+  min-height: 31px;
+
+  margin-top: 5px;
+
+  padding-top: 6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-top:
+    1px solid rgba(255,255,255,.045);
+}
+
+.timeline-plan-footer > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color:
+    rgba(255,255,255,.36);
+
+  font-size: 8.5px;
+}
+
+.timeline-join-preview {
+  min-width: 47px;
+  height: 26px;
+
+  border:
+    1px solid rgba(255,255,255,.07);
+
+  border-radius: 6px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      180deg,
+      #53d675,
+      #29aa4e
+    );
+
+  font-size: 8.5px;
+  font-weight: 720;
+
+  box-shadow:
+    inset 0 1px
+    rgba(255,255,255,.13);
+}
+
+.timeline-loading {
+  min-height: 400px;
+
+  display: grid;
+  place-items: center;
+  align-content: center;
+
+  gap: 8px;
+
+  color:
+    rgba(255,255,255,.50);
+}
+
+.timeline-loading strong {
+  font-size: 11px;
+}
+
+.timeline-loading span {
+  color:
+    rgba(255,255,255,.30);
+
+  font-size: 8.5px;
+}
+
+.timeline-loading-spinner {
+  width: 28px;
+  height: 28px;
+
+  margin-bottom: 6px;
+
+  border:
+    2px solid
+    rgba(255,255,255,.08);
+
+  border-top-color:
+    #8c57f5;
+
+  border-radius: 50%;
+
+  animation:
+    joinTimelineSpin
+    .75s
+    linear
+    infinite;
+}
+
+@keyframes joinTimelineSpin {
+  to {
+    transform:
+      rotate(360deg);
+  }
+}
+
+.timeline-error {
+  min-height: 220px;
+
+  padding: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  color: #ff817a;
+
+  border:
+    1px solid
+    rgba(239,80,72,.14);
+
+  border-radius: 12px;
+
+  background:
+    rgba(239,80,72,.045);
+}
+
+.timeline-error > div {
+  display: grid;
+  gap: 4px;
+}
+
+.timeline-error strong {
+  font-size: 10px;
+}
+
+.timeline-error span {
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 8.5px;
+}
+
+@media (max-width: 1250px) {
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0,1fr)
+      );
+  }
+}
+
+@media (max-width: 900px) {
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0,1fr)
+      );
+  }
+}
+
+.timeline-join-preview.is-host {
+  min-width: 51px;
+
+  cursor: default;
+
+  color: #b782ff;
+
+  border-color:
+    rgba(144,83,244,.18);
+
+  background:
+    rgba(118,67,220,.08);
+
+  box-shadow: none;
+}
+
+.timeline-join-preview.is-host:disabled {
+  opacity: 1;
+}
+
+/* =========================================================
+   JOIN PRODUCTION PLAN CARD — MOCKUP STANDARD
+   ========================================================= */
+
+.production-plan-card {
+  min-width: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(255,255,255,.085);
+
+  border-radius: 10px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #131920,
+      #10151b
+    );
+
+  box-shadow:
+    0 2px 7px rgba(0,0,0,.18);
+
+  transition:
+    transform 170ms ease,
+    border-color 170ms ease,
+    box-shadow 170ms ease;
+}
+
+.production-plan-card:hover {
+  transform:
+    translateY(-3px);
+
+  border-color:
+    rgba(255,255,255,.15);
+
+  box-shadow:
+    0 12px 30px
+    rgba(0,0,0,.30);
+}
+
+.production-plan-image {
+  position: relative;
+
+  aspect-ratio:
+    16 / 8.45;
+
+  overflow: hidden;
+
+  background:
+    #111821;
+}
+
+.production-plan-image > img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 400ms
+    cubic-bezier(.2,.7,.2,1),
+    filter 300ms ease;
+}
+
+.production-plan-card:hover
+.production-plan-image > img {
+  transform:
+    scale(1.025);
+
+  filter:
+    saturate(1.04)
+    contrast(1.015);
+}
+
+.production-plan-fallback {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 5px;
+
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(130,73,235,.23),
+      transparent 37%
+    ),
+    radial-gradient(
+      circle at 83% 82%,
+      rgba(218,65,126,.14),
+      transparent 39%
+    ),
+    linear-gradient(
+      145deg,
+      #171e28,
+      #0e141c
+    );
+}
+
+.production-plan-fallback > span {
+  font-size: 31px;
+}
+
+.production-plan-fallback > small {
+  color:
+    rgba(255,255,255,.34);
+
+  font-size: 7.5px;
+
+  font-weight: 700;
+
+  letter-spacing: .11em;
+
+  text-transform: uppercase;
+}
+
+.production-time-badge,
+.production-distance-badge {
+  position: absolute;
+
+  top: 6px;
+
+  min-height: 20px;
+
+  padding:
+    0
+    6px;
+
+  display: flex;
+  align-items: center;
+
+  border-radius: 5px;
+
+  color: white;
+
+  font-size: 8px;
+  font-weight: 750;
+
+  box-shadow:
+    0 2px 7px
+    rgba(0,0,0,.26);
+
+  backdrop-filter:
+    blur(9px);
+}
+
+.production-time-badge {
+  left: 6px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #8758f7,
+      #6733dc
+    );
+}
+
+.production-distance-badge {
+  right: 6px;
+
+  background:
+    rgba(7,10,14,.78);
+
+  border:
+    1px solid
+    rgba(255,255,255,.07);
+
+  color:
+    rgba(255,255,255,.78);
+
+  font-size: 7px;
+}
+
+.production-plan-content {
+  padding:
+    8px
+    8px
+    7px;
+}
+
+.production-plan-content h3 {
+  margin: 0;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.95);
+
+  font-size: 11.5px;
+  font-weight: 680;
+
+  letter-spacing: -.012em;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.production-title-emoji {
+  font-size: 10px;
+}
+
+.production-joined-line {
+  min-height: 18px;
+
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  overflow: hidden;
+
+  color: #58d477;
+
+  font-size: 8.5px;
+
+  white-space: nowrap;
+}
+
+.production-joined-line i {
+  width: 3px;
+  height: 3px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: currentColor;
+}
+
+.production-venue {
+  min-height: 17px;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  min-width: 0;
+
+  color:
+    rgba(255,255,255,.43);
+
+  font-size: 8.2px;
+}
+
+.production-venue svg {
+  flex: 0 0 auto;
+
+  color:
+    rgba(255,255,255,.30);
+}
+
+.production-venue span {
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.production-card-footer {
+  min-height: 31px;
+
+  margin-top: 4px;
+
+  padding-top: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  border-top:
+    1px solid rgba(255,255,255,.04);
+}
+
+.production-member-stack {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  padding-left: 1px;
+}
+
+.production-member-stack img,
+.real-member-initial {
+  width: 20px;
+  height: 20px;
+
+  flex: 0 0 auto;
+
+  margin-left: -5px;
+
+  border:
+    1.5px solid #121820;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  box-sizing: border-box;
+}
+
+.production-member-stack
+> :first-child {
+  margin-left: 0;
+}
+
+.real-member-initial {
+  display: grid;
+  place-items: center;
+
+  background:
+    linear-gradient(
+      145deg,
+      #6543a8,
+      #ac487d
+    );
+
+  color:
+    rgba(255,255,255,.93);
+
+  font-size: 6.5px;
+  font-style: normal;
+  font-weight: 750;
+}
+
+.production-member-stack em {
+  margin-left: 4px;
+
+  color:
+    rgba(255,255,255,.47);
+
+  font-size: 7.5px;
+  font-style: normal;
+}
+
+.production-no-members {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  color:
+    rgba(255,255,255,.30);
+
+  font-size: 7.5px;
+}
+
+.production-join-button {
+  min-width: 49px;
+  height: 25px;
+
+  padding:
+    0
+    9px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.08);
+
+  border-radius: 6px;
+
+  color: white;
+
+  background:
+    linear-gradient(
+      180deg,
+      #55d978,
+      #2aae4f
+    );
+
+  font-size: 8px;
+  font-weight: 760;
+
+  box-shadow:
+    inset 0 1px
+      rgba(255,255,255,.16),
+    0 2px 6px
+      rgba(20,130,52,.18);
+
+  transition:
+    transform 110ms ease,
+    filter 110ms ease,
+    background 110ms ease;
+}
+
+.production-join-button:hover:not(:disabled) {
+  filter: brightness(1.07);
+
+  transform:
+    translateY(-1px);
+}
+
+.production-join-button:active:not(:disabled) {
+  transform:
+    scale(.96);
+}
+
+.production-join-button.is-host {
+  color: #b985ff;
+
+  border-color:
+    rgba(145,84,246,.19);
+
+  background:
+    rgba(119,67,220,.08);
+
+  box-shadow: none;
+}
+
+.production-join-button.is-joined {
+  min-width: 61px;
+
+  color: #65da80;
+
+  border-color:
+    rgba(71,194,98,.20);
+
+  background:
+    rgba(60,170,84,.09);
+
+  box-shadow: none;
+}
+
+.production-join-button.is-requested {
+  min-width: 72px;
+
+  color: #c19aff;
+
+  border-color:
+    rgba(147,92,235,.18);
+
+  background:
+    rgba(121,70,210,.07);
+
+  box-shadow: none;
+}
+
+.production-join-button.is-full {
+  color:
+    rgba(255,255,255,.42);
+
+  border-color:
+    rgba(255,255,255,.07);
+
+  background:
+    rgba(255,255,255,.035);
+
+  box-shadow: none;
+}
+
+.production-join-button:disabled {
+  cursor: default;
+}
+
+.production-join-button.is-host:disabled,
+.production-join-button.is-requested:disabled,
+.production-join-button.is-full:disabled {
+  opacity: 1;
+}
+
+/* The new production card supersedes the
+   earlier temporary timeline card styling. */
+
+.real-timeline-grid {
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0,1fr)
+    );
+
+  gap: 9px;
+}
+
+
+/* =========================================================
+   D4.1 — DISCOVERY DENSITY / PREMIUM CARD SCALE
+   Desktop-first correction.
+   The live timeline uses production-plan-card.
+   ========================================================= */
+
+.real-city-timeline {
+  gap: 28px;
+}
+
+.real-timeline-section {
+  min-width: 0;
+}
+
+.real-timeline-heading {
+  min-height: 32px;
+  margin-bottom: 10px;
+}
+
+.real-timeline-heading > div {
+  gap: 8px;
+}
+
+.real-timeline-heading strong {
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .035em;
+}
+
+.real-timeline-heading span {
+  font-size: 10px;
+}
+
+.real-timeline-heading em {
+  font-size: 9px;
+}
+
+/*
+ * Three cards is the desktop discovery standard.
+ * Four cards made the actual production cards too small
+ * once the persistent left and right rails were present.
+ */
+.real-timeline-grid {
+  margin-top: 0;
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+  gap: 14px;
+}
+
+/*
+ * Give the real production cards enough visual weight
+ * to behave like primary discovery content rather than
+ * thumbnails.
+ */
+.production-plan-card {
+  border-radius: 13px;
+}
+
+.production-plan-image {
+  min-height: 138px;
+  aspect-ratio: 16 / 8.8;
+}
+
+.production-plan-content {
+  padding:
+    11px
+    12px
+    12px;
+}
+
+.production-plan-content h3 {
+  font-size: 14px;
+  line-height: 1.22;
+}
+
+.production-joined-line {
+  margin-top: 6px;
+  font-size: 10.5px;
+}
+
+.production-venue {
+  margin-top: 6px;
+  font-size: 10px;
+}
+
+.production-card-footer {
+  min-height: 31px;
+  margin-top: 10px;
+}
+
+.production-join-button {
+  min-width: 60px;
+  height: 29px;
+  font-size: 10px;
+}
+
+/*
+ * Keep density responsive without collapsing the
+ * desktop experience prematurely.
+ */
+@media (max-width: 1280px) {
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+@media (max-width: 820px) {
+  .real-timeline-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+
+/* =========================================================
+   D5.5 — REAL ACCOUNT MENU
+   ========================================================= */
+
+.account-menu {
+  position: relative;
+}
+
+.profile-button {
+  border: 0;
+  color: rgba(255,255,255,.88);
+  background: transparent;
+}
+
+.profile-button-name {
+  max-width: 112px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-avatar-fallback {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(255,255,255,.1);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(117,64,235,.95),
+      rgba(211,60,166,.9)
+    );
+
+  color: white;
+
+  font-size: 14px;
+  font-weight: 750;
+
+  box-shadow:
+    0 2px 8px
+    rgba(0,0,0,.3);
+}
+
+.account-chevron {
+  transition:
+    transform 150ms ease;
+}
+
+.account-chevron.is-open {
+  transform:
+    rotate(180deg);
+}
+
+.account-dropdown {
+  position: absolute;
+  z-index: 500;
+
+  top: calc(100% + 9px);
+  right: 0;
+
+  width: 228px;
+
+  padding: 7px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.095);
+
+  border-radius: 13px;
+
+  background:
+    rgba(15,19,25,.985);
+
+  box-shadow:
+    0 22px 55px
+    rgba(0,0,0,.48),
+    inset 0 1px
+    rgba(255,255,255,.025);
+
+  backdrop-filter:
+    blur(22px);
+}
+
+.account-dropdown-identity {
+  min-width: 0;
+
+  padding:
+    10px
+    11px
+    9px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.account-dropdown-identity strong {
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.94);
+
+  font-size: 12px;
+  font-weight: 680;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-dropdown-identity span {
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.4);
+
+  font-size: 10px;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-dropdown-divider {
+  height: 1px;
+
+  margin:
+    5px
+    4px;
+
+  background:
+    rgba(255,255,255,.065);
+}
+
+.account-dropdown > button {
+  width: 100%;
+  height: 38px;
+
+  padding:
+    0
+    10px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background:
+    transparent;
+
+  color:
+    rgba(255,255,255,.72);
+
+  font-size: 11px;
+  text-align: left;
+
+  transition:
+    background 130ms ease,
+    color 130ms ease,
+    transform 130ms ease;
+}
+
+.account-dropdown > button:hover {
+  background:
+    rgba(255,255,255,.055);
+
+  color:
+    rgba(255,255,255,.96);
+}
+
+.account-dropdown > button:active {
+  transform:
+    scale(.985);
+}
+
+.account-dropdown
+.account-dropdown-signout {
+  color:
+    #ff7080;
+}
+
+.account-dropdown
+.account-dropdown-signout:hover {
+  background:
+    rgba(255,73,96,.08);
+
+  color:
+    #ff8794;
+}
+
+/* ===== D5.6B PROFILE PHOTO PAGE ===== */
+
+.profile-page {
+  width: min(760px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+}
+
+.profile-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,.48);
+  font-size: 11px;
+}
+
+.profile-heading > span {
+  color: #a379ff;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .18em;
+}
+
+.profile-heading h1 {
+  margin: 8px 0 8px;
+  font-size: 34px;
+  letter-spacing: -.035em;
+}
+
+.profile-heading p {
+  margin: 0;
+  color: rgba(255,255,255,.45);
+  font-size: 13px;
+}
+
+.profile-card {
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.035),
+      rgba(255,255,255,.018)
+    );
+}
+
+.profile-photo-section {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.profile-photo {
+  width: 108px;
+  height: 108px;
+  flex: 0 0 108px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.1);
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(161,92,255,.3),
+      rgba(255,255,255,.035) 65%
+    );
+  color: rgba(255,255,255,.58);
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-photo-copy h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+
+.profile-photo-copy p {
+  margin: 0;
+  color: rgba(255,255,255,.43);
+  font-size: 12px;
+}
+
+.profile-photo-copy small {
+  display: block;
+  margin-top: 9px;
+  color: rgba(255,255,255,.28);
+  font-size: 9px;
+}
+
+.profile-photo-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.profile-upload-button,
+.profile-remove-button {
+  position: relative;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.profile-upload-button {
+  border: 1px solid rgba(151,100,255,.45);
+  background: rgba(127,72,235,.15);
+  color: #d9c9ff;
+  cursor: pointer;
+}
+
+.profile-remove-button {
+  border: 1px solid rgba(255,95,115,.16);
+  background: rgba(255,95,115,.06);
+  color: #ff8290;
+}
+
+.profile-identity-preview {
+  margin-top: 28px;
+  padding-top: 21px;
+  border-top: 1px solid rgba(255,255,255,.065);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.profile-identity-preview span {
+  color: rgba(255,255,255,.3);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.profile-identity-preview strong {
+  font-size: 15px;
+}
+
+.profile-message {
+  margin-top: 18px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+}
+
+.profile-message.is-success {
+  background: rgba(62,190,113,.09);
+  color: #78dda0;
+}
+
+.profile-message.is-error {
+  background: rgba(255,75,95,.08);
+  color: #ff8290;
+}
+
+/* =========================================================
+   D5.7 — LIVE TIMELINE CARD FIDELITY
+   Final authority for production timeline cards.
+   ========================================================= */
+
+.real-timeline-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(245px, 285px)
+    );
+  gap: 14px;
+  align-items: start;
+  justify-content: start;
+}
+
+.production-plan-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 285px;
+  overflow: hidden;
+  border-radius: 13px;
+}
+
+/* Give photography more vertical presence. */
+.production-plan-image {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  min-height: 158px;
+  overflow: hidden;
+}
+
+.production-plan-image > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* Compact content without flattening the card. */
+.production-plan-content {
+  padding: 11px 11px 10px;
+}
+
+.production-plan-content h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  line-height: 1.22;
+}
+
+.production-joined-line {
+  min-height: 16px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.production-venue {
+  min-height: 17px;
+  margin-bottom: 9px;
+  font-size: 10px;
+}
+
+/* Social proof gets its own real visual weight. */
+.production-card-footer {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.production-member-stack {
+  min-width: 0;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+}
+
+/*
+  MemberAvatar returns either a direct img or
+  .real-member-initial, so size both explicitly.
+*/
+.production-member-stack > img,
+.production-member-stack > .real-member-initial {
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid #0d1117;
+  object-fit: cover;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.production-member-stack > img + img,
+.production-member-stack > img + .real-member-initial,
+.production-member-stack > .real-member-initial + img,
+.production-member-stack > .real-member-initial + .real-member-initial {
+  margin-left: -8px;
+}
+
+.production-member-stack > em {
+  margin-left: 6px;
+  color: rgba(255,255,255,.66);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.production-no-members {
+  min-height: 29px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Keep action prominent without overpowering people. */
+.production-join-button {
+  min-width: 58px;
+  min-height: 30px;
+  flex: 0 0 auto;
+  padding: 0 11px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/*
+  Desktop: target mockup density.
+  At normal desktop feed widths this should allow
+  3–4 narrower cards rather than stretched cards.
+*/
+@media (min-width: 1180px) {
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        auto-fill,
+        minmax(235px, 270px)
+      );
+  }
+
+  .production-plan-card {
+    max-width: 270px;
+  }
+
+  .production-plan-image {
+    height: 152px;
+    min-height: 152px;
+  }
+}
+
+/* Smaller windows can relax back toward wider cards. */
+@media (max-width: 900px) {
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        auto-fit,
+        minmax(230px, 1fr)
+      );
+  }
+
+  .production-plan-card {
+    max-width: none;
+  }
+}
+
+
+/* =========================================================
+   D5.8 — MOCKUP DESKTOP GEOMETRY
+   FINAL DESKTOP AUTHORITY
+
+   Target:
+   - compact premium left navigation
+   - wide discovery/feed canvas
+   - four mockup-proportioned plan cards
+   - substantial right social/map rail
+   - preserve responsive behavior below desktop
+   ========================================================= */
+
+@media (min-width: 1451px) {
+
+  /*
+   * MOCKUP SHELL
+   *
+   * Reference proportions:
+   * left rail  ≈ 15%
+   * center     ≈ 59%
+   * right rail ≈ 26%
+   */
+
+  .topbar {
+    height: 82px;
+
+    grid-template-columns:
+      236px
+      minmax(0, 1fr)
+      385px;
+
+    padding:
+      0
+      18px
+      0
+      22px;
+  }
+
+  .brand-zone {
+    gap: 26px;
+    min-width: 0;
+  }
+
+  .wordmark {
+    flex: 0 0 auto;
+  }
+
+  .location-button {
+    min-width: 0;
+  }
+
+  .topbar-center {
+    min-width: 0;
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .global-search {
+    width: min(430px, 100%);
+  }
+
+  .topbar-actions {
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+
+  /* ---------- THREE COLUMN BODY ---------- */
+
+  .app-grid {
+    grid-template-columns:
+      236px
+      minmax(0, 1fr)
+      385px;
+
+    min-height:
+      calc(100vh - 82px);
+  }
+
+
+  /* ---------- LEFT NAV ---------- */
+
+  .sidebar {
+    top: 82px;
+
+    height:
+      calc(100vh - 82px);
+
+    padding:
+      17px
+      14px
+      18px;
+  }
+
+
+  /* ---------- DISCOVERY CANVAS ---------- */
+
+  .main-content {
+    min-width: 0;
+
+    padding:
+      22px
+      22px
+      40px;
+
+    overflow: hidden;
+  }
+
+
+  /*
+   * The mockup uses four compact activity cards
+   * across the discovery canvas.
+   *
+   * Do not allow the cards to stretch merely
+   * because the user's city has few plans.
+   */
+
+  .real-timeline-grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      );
+
+    gap: 12px;
+
+    width: 100%;
+
+    align-items: start;
+  }
+
+  .real-timeline-card {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+
+  /*
+   * Keep the cards visually closer to the
+   * mockup's compact portrait-ish proportions.
+   */
+
+  .real-timeline-card-image,
+  .real-timeline-image-wrap {
+    width: 100%;
+  }
+
+
+  /* ---------- RIGHT SOCIAL RAIL ---------- */
+
+  .right-rail {
+    width: auto;
+    min-width: 0;
+
+    padding:
+      16px
+      16px
+      28px;
+
+    border-left:
+      1px solid
+      var(--shell-line);
+  }
+
+}
+
+
+/* =========================================================
+   LARGE DESKTOP SAFETY
+   Prevent absurd card stretching on very wide displays.
+   ========================================================= */
+
+@media (min-width: 1800px) {
+
+  .main-content {
+    padding-left: 26px;
+    padding-right: 26px;
+  }
+
+  .real-timeline-grid {
+    gap: 14px;
+  }
+
+}
+
+
+/* =========================================================
+   D5.8 MID-DESKTOP
+   Keep four cards where practical before collapsing.
+   ========================================================= */
+
+@media
+  (min-width: 1281px)
+  and
+  (max-width: 1450px) {
+
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      );
+
+    gap: 11px;
+  }
+
+  .real-timeline-card {
+    width: 100%;
+    max-width: none;
+  }
+
+}
+
+
+/* =========================================================
+   D5.8 NARROW DESKTOP / TABLET
+   ========================================================= */
+
+@media
+  (min-width: 901px)
+  and
+  (max-width: 1280px) {
+
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0, 1fr)
+      );
+  }
+
+  .real-timeline-card {
+    width: 100%;
+    max-width: none;
+  }
+
+}
+
+
+
+/* =========================================================
+   D5.8-R2 — MOCKUP DIMENSION TUNING
+   ========================================================= */
+
+@media (min-width: 1451px) {
+
+  /* ---------- HEADER ---------- */
+
+  .topbar {
+    grid-template-columns:
+      250px
+      minmax(460px, 1fr)
+      390px;
+
+    padding:
+      0 24px;
+  }
+
+  .brand-zone {
+    gap: 28px;
+  }
+
+  .global-search {
+    width: 470px;
+    max-width: 100%;
+  }
+
+  .create-plan {
+    min-width: 154px;
+    padding:
+      0 22px;
+
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
+
+  .create-plan svg {
+    flex: 0 0 auto;
+  }
+
+  .profile-button {
+    min-width: 112px;
+  }
+
+
+  /* ---------- MAIN SHELL ---------- */
+
+  .app-grid {
+    grid-template-columns:
+      236px
+      minmax(0, 1fr)
+      385px;
+  }
+
+  .main-content {
+    padding:
+      22px
+      24px
+      42px;
+
+    overflow: visible;
+  }
+
+
+  /* ---------- TIMELINE GRID ---------- */
+
+  .real-timeline-grid {
+    display: grid;
+
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 290px)
+      );
+
+    column-gap: 14px;
+    row-gap: 18px;
+
+    justify-content: start;
+    align-items: start;
+  }
+
+
+  /* ---------- CARD DIMENSIONS ---------- */
+
+  .production-plan-card {
+    width: 290px;
+    max-width: 290px;
+    min-width: 290px;
+
+    border-radius: 13px;
+  }
+
+  .production-plan-image {
+    height: 166px;
+    min-height: 166px;
+  }
+
+  .production-plan-content {
+    padding:
+      12px
+      12px
+      11px;
+  }
+
+  .production-plan-content h3 {
+    font-size: 14px;
+    line-height: 1.25;
+    margin-bottom: 5px;
+  }
+
+  .production-joined-line {
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .production-venue {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+
+
+  /* ---------- SOCIAL PROOF ---------- */
+
+  .production-card-footer {
+    min-height: 40px;
+    padding-top: 2px;
+  }
+
+  .production-member-stack {
+    min-height: 35px;
+  }
+
+  .production-member-stack > img,
+  .production-member-stack > .real-member-initial {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+
+    border-width: 2px;
+
+    box-shadow:
+      0 1px 4px
+      rgba(0,0,0,.38);
+  }
+
+  .production-member-stack > img + img,
+  .production-member-stack > img + .real-member-initial,
+  .production-member-stack > .real-member-initial + img,
+  .production-member-stack > .real-member-initial + .real-member-initial {
+    margin-left: -9px;
+  }
+
+  .production-member-stack > em {
+    margin-left: 7px;
+    font-size: 10px;
+  }
+
+  .production-join-button {
+    min-width: 62px;
+    min-height: 31px;
+
+    padding:
+      0 12px;
+
+    font-size: 10px;
+  }
+
+
+  /* ---------- SECTION SCALE ---------- */
+
+  .timeline-heading-row,
+  .production-section-heading {
+    margin-bottom: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1800px) {
+
+  .real-timeline-grid {
+    grid-template-columns:
+      repeat(
+        4,
+        300px
+      );
+
+    gap: 16px;
+  }
+
+  .production-plan-card {
+    width: 300px;
+    max-width: 300px;
+    min-width: 300px;
+  }
+
+  .production-plan-image {
+    height: 170px;
+    min-height: 170px;
+  }
+
+}
+
+
+
+/* =========================================================
+   D5.9 — PREMIUM HORIZONTAL TIMELINE RAILS
+   FINAL TIMELINE LAYOUT AUTHORITY
+
+   Goals:
+   - preserve production card fidelity
+   - preserve D5.8 desktop shell geometry
+   - horizontal discovery instead of wrapping
+   - independent rail per timeline section
+   - invisible native scrollbar
+   - precise snap behavior
+   - premium restrained navigation controls
+   ========================================================= */
+
+.timeline-rail-frame {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.timeline-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timeline-heading-actions > em {
+  flex: 0 0 auto;
+}
+
+.timeline-rail-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.timeline-rail-arrow {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+
+  border:
+    1px solid
+    rgba(255,255,255,.09);
+
+  border-radius: 8px;
+
+  color:
+    rgba(255,255,255,.78);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.075),
+      rgba(255,255,255,.035)
+    );
+
+  box-shadow:
+    inset 0 1px 0
+      rgba(255,255,255,.055),
+    0 3px 12px
+      rgba(0,0,0,.15);
+
+  backdrop-filter:
+    blur(12px);
+
+  cursor: pointer;
+
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background 150ms ease,
+    transform 120ms ease,
+    opacity 150ms ease;
+}
+
+.timeline-rail-arrow:hover:not(:disabled) {
+  color: white;
+
+  border-color:
+    rgba(255,255,255,.16);
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.11),
+      rgba(255,255,255,.055)
+    );
+
+  transform:
+    translateY(-1px);
+}
+
+.timeline-rail-arrow:active:not(:disabled) {
+  transform:
+    scale(.94);
+}
+
+.timeline-rail-arrow:focus-visible {
+  outline:
+    2px solid
+    rgba(143,92,246,.72);
+
+  outline-offset: 2px;
+}
+
+.timeline-rail-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Override every earlier grid authority.
+ * This is intentionally a flex rail.
+ */
+.real-timeline-grid {
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 0;
+
+  display: flex;
+  align-items: stretch;
+
+  gap: 14px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  overscroll-behavior-inline:
+    contain;
+
+  scroll-behavior:
+    smooth;
+
+  scroll-snap-type:
+    x mandatory;
+
+  scrollbar-width:
+    none;
+
+  -ms-overflow-style:
+    none;
+
+  -webkit-overflow-scrolling:
+    touch;
+
+  padding:
+    2px
+    1px
+    8px;
+}
+
+.real-timeline-grid::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Every card becomes one discrete discovery stop.
+ */
+.real-timeline-grid
+> .production-plan-card {
+  flex:
+    0
+    0
+    290px;
+
+  width: 290px;
+  min-width: 290px;
+  max-width: 290px;
+
+  scroll-snap-align:
+    start;
+
+  scroll-snap-stop:
+    always;
+}
+
+/*
+ * Soft edge treatment indicates additional content
+ * without placing a loud control over the imagery.
+ */
+.timeline-rail-edge {
+  position: absolute;
+  top: 0;
+  bottom: 8px;
+
+  width: 34px;
+
+  z-index: 2;
+
+  pointer-events: none;
+
+  opacity: .78;
+}
+
+.timeline-rail-edge-right {
+  right: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(10,13,18,.76)
+    );
+}
+
+.timeline-rail-edge-left {
+  left: 0;
+
+  background:
+    linear-gradient(
+      270deg,
+      transparent,
+      rgba(10,13,18,.76)
+    );
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1800px) {
+  .real-timeline-grid
+  > .production-plan-card {
+    flex-basis: 300px;
+
+    width: 300px;
+    min-width: 300px;
+    max-width: 300px;
+  }
+}
+
+
+/* =========================================================
+   MID DESKTOP
+   Preserve premium four-card visual rhythm.
+   ========================================================= */
+
+@media
+  (min-width: 1281px)
+  and
+  (max-width: 1450px) {
+
+  .real-timeline-grid {
+    gap: 11px;
+  }
+
+  .real-timeline-grid
+  > .production-plan-card {
+    flex-basis:
+      calc(
+        (100% - 33px)
+        / 4
+      );
+
+    width:
+      calc(
+        (100% - 33px)
+        / 4
+      );
+
+    min-width:
+      calc(
+        (100% - 33px)
+        / 4
+      );
+
+    max-width:
+      calc(
+        (100% - 33px)
+        / 4
+      );
+  }
+}
+
+
+/* =========================================================
+   NARROW DESKTOP / TABLET
+   Three visible cards.
+   ========================================================= */
+
+@media
+  (min-width: 901px)
+  and
+  (max-width: 1280px) {
+
+  .real-timeline-grid {
+    gap: 12px;
+  }
+
+  .real-timeline-grid
+  > .production-plan-card {
+    flex-basis:
+      calc(
+        (100% - 24px)
+        / 3
+      );
+
+    width:
+      calc(
+        (100% - 24px)
+        / 3
+      );
+
+    min-width:
+      calc(
+        (100% - 24px)
+        / 3
+      );
+
+    max-width:
+      calc(
+        (100% - 24px)
+        / 3
+      );
+  }
+}
+
+
+/* =========================================================
+   MOBILE / COMPACT
+   Native swipe becomes primary interaction.
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .timeline-rail-controls {
+    display: none;
+  }
+
+  .real-timeline-grid {
+    gap: 12px;
+
+    padding-right:
+      20px;
+  }
+
+  .real-timeline-grid
+  > .production-plan-card {
+    flex:
+      0
+      0
+      min(82vw, 310px);
+
+    width:
+      min(82vw, 310px);
+
+    min-width:
+      min(82vw, 310px);
+
+    max-width:
+      min(82vw, 310px);
+  }
+
+  .timeline-rail-edge {
+    width: 24px;
+  }
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media
+  (prefers-reduced-motion: reduce) {
+
+  .real-timeline-grid {
+    scroll-behavior: auto;
+  }
+
+  .timeline-rail-arrow {
+    transition: none;
+  }
+}
+
+
+/* =========================================================
+   D5.9B — NAVIGATION INTEGRITY
+   ========================================================= */
+
+.shell-feature-view {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding:
+    52px
+    54px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.075);
+
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(126,75,236,.10),
+      transparent 38%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,.028),
+      rgba(255,255,255,.012)
+    );
+
+  box-shadow:
+    0 18px 55px
+    rgba(0,0,0,.16);
+}
+
+.shell-feature-icon {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 20px;
+
+  border:
+    1px solid
+    rgba(146,91,246,.28);
+
+  border-radius: 13px;
+
+  color: #ae7cff;
+
+  background:
+    rgba(124,68,229,.12);
+}
+
+.shell-feature-eyebrow {
+  color: #a67bff;
+
+  font-size: 10px;
+  font-weight: 760;
+
+  letter-spacing: .15em;
+}
+
+.shell-feature-view h1 {
+  margin:
+    9px
+    0
+    8px;
+
+  font-size: 28px;
+  line-height: 1.08;
+
+  letter-spacing: -.035em;
+}
+
+.shell-feature-view p {
+  max-width: 520px;
+
+  margin: 0;
+
+  color:
+    rgba(255,255,255,.46);
+
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.shell-feature-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 24px;
+
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 9px;
+}
+
+.shell-feature-status i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #50d36e;
+
+  box-shadow:
+    0 0 10px
+    rgba(80,211,110,.40);
+}
+
+.timeline-filter-empty {
+  min-height: 270px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px;
+
+  border:
+    1px dashed
+    rgba(255,255,255,.085);
+
+  border-radius: 15px;
+
+  background:
+    rgba(255,255,255,.015);
+
+  text-align: center;
+}
+
+.timeline-filter-empty > span {
+  color: #a379ff;
+
+  font-size: 9px;
+  font-weight: 760;
+
+  letter-spacing: .15em;
+}
+
+.timeline-filter-empty strong {
+  margin-top: 9px;
+
+  color:
+    rgba(255,255,255,.88);
+
+  font-size: 17px;
+}
+
+.timeline-filter-empty p {
+  margin:
+    7px
+    0
+    0;
+
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 10px;
+}
