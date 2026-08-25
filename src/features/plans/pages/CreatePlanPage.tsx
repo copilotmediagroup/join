@@ -28,6 +28,9 @@ import {
 import {
   useUserLocation,
 } from '../../location/hooks/useUserLocation'
+import {
+  geocodePlanLocation,
+} from '../../location/services/googleMapsService'
 
 import {
   createPlan,
@@ -426,6 +429,26 @@ export function CreatePlanPage() {
             )
         }
 
+        const planCoordinates =
+          await geocodePlanLocation({
+            venue:
+              venue.trim()
+                || null,
+
+            address:
+              address.trim()
+                || null,
+
+            city:
+              location.city,
+
+            state:
+              location.state,
+
+            country:
+              'US',
+          })
+
         const result =
           await createPlan({
             creator_id:
@@ -466,6 +489,16 @@ export function CreatePlanPage() {
 
             country:
               'US',
+
+            latitude:
+              planCoordinates
+                ?.latitude
+                ?? null,
+
+            longitude:
+              planCoordinates
+                ?.longitude
+                ?? null,
 
             max_attendees:
               capacityNumber,

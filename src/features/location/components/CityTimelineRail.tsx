@@ -8,6 +8,14 @@ import {
   useNavigate,
 } from 'react-router-dom'
 
+import {
+  useCityTimeline,
+} from '../../plans/hooks/useCityTimeline'
+
+import {
+  CityPlanMap,
+} from './CityPlanMap'
+
 type Props = {
   city: string
   state: string
@@ -19,6 +27,14 @@ export function CityTimelineRail({
 }: Props) {
   const navigate =
     useNavigate()
+
+  const {
+    data: plans = [],
+  } =
+    useCityTimeline(
+      city,
+      state,
+    )
 
   return (
     <>
@@ -33,17 +49,11 @@ export function CityTimelineRail({
           to {city}, {state}.
         </p>
 
-        <div className="city-rail-map">
-          <MapPin size={25} />
-
-          <strong>
-            {city}
-          </strong>
-
-          <span>
-            Local activity will appear here.
-          </span>
-        </div>
+        <CityPlanMap
+          city={city}
+          state={state}
+          plans={plans}
+        />
       </section>
 
       <section className="rail-card city-rail-card">

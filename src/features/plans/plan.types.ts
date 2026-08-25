@@ -19,6 +19,8 @@ export type CreatePlanInput = {
   city: string
   state: string
   country: string
+  latitude: number | null
+  longitude: number | null
   max_attendees: number | null
   price_cents: number
   minimum_age: number | null
@@ -41,6 +43,8 @@ export type TimelinePlan = {
   venue_name: string | null
   city: string
   state: string
+  latitude: number | null
+  longitude: number | null
   max_attendees: number | null
   price_cents: number
   joined_count: number
