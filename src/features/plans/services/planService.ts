@@ -323,3 +323,53 @@ export async function deleteOwnedPlan(
     throw error
   }
 }
+
+export async function getPlanDetail(
+  planId: string,
+): Promise<
+  import('../plan.types').PlanDetail
+> {
+  const {
+    data,
+    error,
+  } = await supabase
+    .from('plans')
+    .select(`
+      id,
+      creator_id,
+      category_id,
+      title,
+      description,
+      cover_image_url,
+      starts_at,
+      ends_at,
+      venue_name,
+      address_line_1,
+      city,
+      state,
+      country,
+      latitude,
+      longitude,
+      max_attendees,
+      price_cents,
+      minimum_age,
+      allow_guests,
+      approval_required,
+      comments_enabled,
+      joined_count,
+      status,
+      created_at
+    `)
+    .eq(
+      'id',
+      planId,
+    )
+    .single()
+
+  if (error) {
+    throw error
+  }
+
+  return data as
+    import('../plan.types').PlanDetail
+}

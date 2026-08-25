@@ -6323,3 +6323,9 @@ button:focus-visible {
 .city-rail-map-live {
   position: relative;
 }
+
+/* D5.13 — clickable plan discovery surfaces */
+.production-plan-card[role="button"],
+.city-map-plan-preview[role="button"] {
+  cursor: pointer;
+}

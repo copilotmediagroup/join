@@ -6,6 +6,10 @@ import {
 } from 'react'
 
 import {
+  useNavigate,
+} from 'react-router-dom'
+
+import {
   geocodeCityCenter,
   loadGoogleMapsLibrary,
 } from '../services/googleMapsService'
@@ -30,6 +34,9 @@ export function CityPlanMap({
   state,
   plans,
 }: Props) {
+  const navigate =
+    useNavigate()
+
   const mapNodeRef =
     useRef<HTMLDivElement | null>(
       null,
@@ -325,7 +332,28 @@ export function CityPlanMap({
       />
 
       {selectedPlan ? (
-        <article className="city-map-plan-preview">
+        <article
+          className="city-map-plan-preview"
+          role="button"
+          tabIndex={0}
+          onClick={() =>
+            navigate(
+              `/plans/${selectedPlan.id}`,
+            )
+          }
+          onKeyDown={(event) => {
+            if (
+              event.key === 'Enter'
+              || event.key === ' '
+            ) {
+              event.preventDefault()
+
+              navigate(
+                `/plans/${selectedPlan.id}`,
+              )
+            }
+          }}
+        >
           {selectedPlan.cover_image_url ? (
             <div className="city-map-plan-preview-image">
               <img
@@ -348,9 +376,10 @@ export function CityPlanMap({
                 type="button"
                 className="city-map-plan-preview-close"
                 aria-label="Close plan preview"
-                onClick={() =>
+                onClick={(event) => {
+                  event.stopPropagation()
                   setSelectedPlan(null)
-                }
+                }}
               >
                 ×
               </button>

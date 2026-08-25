@@ -55,6 +55,10 @@ import {
 } from '../features/plans/pages/EditPlanPage'
 
 import {
+  PlanDetailPage,
+} from '../features/plans/pages/PlanDetailPage'
+
+import {
   MessagesPage,
 } from '../features/messages/pages/MessagesPage'
 
@@ -143,6 +147,15 @@ export function AppRouter() {
         element={
           <ProtectedRoute>
             <CreatePlanPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/plans/:planId"
+        element={
+          <ProtectedRoute>
+            <PlanDetailPage />
           </ProtectedRoute>
         }
       />

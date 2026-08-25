@@ -406,7 +406,28 @@ export function TimelinePlanCard({
   }
 
   return (
-    <article className="production-plan-card">
+    <article
+      className="production-plan-card"
+      role="button"
+      tabIndex={0}
+      onClick={() =>
+        navigate(
+          `/plans/${plan.id}`,
+        )
+      }
+      onKeyDown={(event) => {
+        if (
+          event.key === 'Enter'
+          || event.key === ' '
+        ) {
+          event.preventDefault()
+
+          navigate(
+            `/plans/${plan.id}`,
+          )
+        }
+      }}
+    >
       <div className="production-plan-image">
         {plan.cover_image_url ? (
           <img
@@ -540,9 +561,10 @@ export function TimelinePlanCard({
                 && !isJoined
               )
             }
-            onClick={() =>
+            onClick={(event) => {
+              event.stopPropagation()
               void handleMembership()
-            }
+            }}
             title={
               isCreator
                 ? 'You created this plan and are already included.'

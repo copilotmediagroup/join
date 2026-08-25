@@ -81,3 +81,12 @@ export type PlanCardSocialState = {
     status: PlanMembershipStatus
   } | null
 }
+
+export type PlanDetail =
+  TimelinePlan & {
+    address_line_1: string | null
+    country: string
+    minimum_age: number | null
+    allow_guests: boolean
+    comments_enabled: boolean
+  }
