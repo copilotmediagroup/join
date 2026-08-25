@@ -504,14 +504,32 @@ export function TimelinePlanCard({
                   (
                     member,
                   ) => (
-                    <MemberAvatar
+                    <button
                       key={
                         member.user_id
                       }
-                      member={
-                        member
+                      type="button"
+                      className="production-member-profile-button"
+                      aria-label={
+                        `View ${member.display_name}'s profile`
                       }
-                    />
+                      title={
+                        member.display_name
+                      }
+                      onClick={(event) => {
+                        event.stopPropagation()
+
+                        navigate(
+                          `/users/${member.user_id}`,
+                        )
+                      }}
+                    >
+                      <MemberAvatar
+                        member={
+                          member
+                        }
+                      />
+                    </button>
                   ),
                 )}
 

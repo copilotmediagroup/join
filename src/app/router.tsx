@@ -71,6 +71,10 @@ import {
 } from '../features/profile/pages/ProfilePage'
 
 import {
+  PublicProfilePage,
+} from '../features/profile/pages/PublicProfilePage'
+
+import {
   GroupsPage,
 } from '../features/groups/pages/GroupsPage'
 
@@ -110,6 +114,15 @@ export function AppRouter() {
         element={
           <ProtectedRoute>
             <ProfilePage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/users/:userId"
+        element={
+          <ProtectedRoute>
+            <PublicProfilePage />
           </ProtectedRoute>
         }
       />

@@ -495,11 +495,17 @@ export function PlanDetailPage() {
                 <div className="plan-detail-members">
                   {members.map(
                     member => (
-                      <div
+                      <button
                         key={
                           member.user_id
                         }
+                        type="button"
                         className="plan-detail-member"
+                        onClick={() =>
+                          navigate(
+                            `/users/${member.user_id}`,
+                          )
+                        }
                       >
                         {member.avatar_url ? (
                           <img
@@ -528,7 +534,7 @@ export function PlanDetailPage() {
                               : 'Going'}
                           </small>
                         </div>
-                      </div>
+                      </button>
                     ),
                   )}
                 </div>
@@ -607,7 +613,15 @@ export function PlanDetailPage() {
             </div>
 
             {host ? (
-              <div className="plan-detail-host">
+              <button
+                type="button"
+                className="plan-detail-host"
+                onClick={() =>
+                  navigate(
+                    `/users/${host.user_id}`,
+                  )
+                }
+              >
                 <small>
                   HOSTED BY
                 </small>
@@ -615,7 +629,7 @@ export function PlanDetailPage() {
                 <strong>
                   {host.display_name}
                 </strong>
-              </div>
+              </button>
             ) : null}
           </aside>
         </div>
