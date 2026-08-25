@@ -620,28 +620,118 @@ export default function App() {
         <main className="main-content">
           {isDiscoveryPath ? (
             <>
-              <section className="discovery-header">
-                <h1>
-                  {shellPath === '/explore'
-                    ? 'Explore '
-                    : shellPath === '/down'
+              {shellPath === '/explore' ? (
+                <section className="explore-hero">
+                  <div className="explore-hero-copy">
+                    <span className="explore-eyebrow">
+                      DISCOVER YOUR CITY
+                    </span>
+
+                    <h1>
+                      Explore{' '}
+                      <span>{location.city}</span>
+                    </h1>
+
+                    <p>
+                      Find the plans, people, and experiences
+                      shaping what your city is doing next.
+                    </p>
+                  </div>
+
+                  <div className="explore-hero-stat">
+                    <strong>LOCAL</strong>
+                    <span>
+                      Real plans near you
+                    </span>
+                  </div>
+                </section>
+              ) : (
+                <section className="discovery-header">
+                  <h1>
+                    {shellPath === '/down'
                       ? "I'm Down in "
                       : 'What’s happening in '}
-                  <span>
-                    {location.city}
-                  </span>
-                </h1>
+                    <span>
+                      {location.city}
+                    </span>
+                  </h1>
 
-                <p>
-                  {shellPath === '/down'
-                    ? 'Plans happening today. Find something and join in.'
-                    : shellPath === '/explore'
-                      ? 'Discover what your city is doing next.'
+                  <p>
+                    {shellPath === '/down'
+                      ? 'Plans happening today. Find something and join in.'
                       : 'Real people. Real plans. Real connections.'}
-                </p>
-              </section>
+                  </p>
+                </section>
+              )}
 
-              <div className="filters">
+              {shellPath === '/explore' && (
+                <section className="explore-category-strip">
+                  <div className="explore-section-heading">
+                    <div>
+                      <span>EXPLORE BY INTEREST</span>
+                      <h2>Find your kind of plan</h2>
+                    </div>
+
+                    <p>
+                      Browse what feels right.
+                    </p>
+                  </div>
+
+                  <div className="explore-category-grid">
+                    {(
+                      [
+                        ['🏀', 'Sports', 'Get active'],
+                        ['🍽️', 'Food & Drinks', 'Eat together'],
+                        ['🎵', 'Music', 'Hear something live'],
+                        ['🎲', 'Games', 'Play something'],
+                        ['🌴', 'Outdoors', 'Get outside'],
+                      ] as Array<
+                        [
+                          string,
+                          TimelineFilter,
+                          string,
+                        ]
+                      >
+                    ).map(
+                      ([
+                        icon,
+                        title,
+                        description,
+                      ]) => (
+                        <button
+                          type="button"
+                          className="explore-category-card"
+                          key={title}
+                          onClick={() => {
+                            setActiveFilter(
+                              title,
+                            )
+                          }}
+                        >
+                          <span className="explore-category-icon">
+                            {icon}
+                          </span>
+
+                          <span className="explore-category-copy">
+                            <strong>{title}</strong>
+                            <small>{description}</small>
+                          </span>
+
+                          <ChevronRight size={16} />
+                        </button>
+                      ),
+                    )}
+                  </div>
+                </section>
+              )}
+
+              <div
+                className={
+                  shellPath === '/explore'
+                    ? 'filters explore-filters'
+                    : 'filters'
+                }
+              >
                 {timelineFilters.map(
                   (label) => (
                     <button
@@ -671,21 +761,38 @@ export default function App() {
                   ),
                 )}
 
-                <button
-                  type="button"
-                  className="filter-more"
-                  aria-label="Explore JOIN"
-                  onClick={() => {
-                    navigate(
-                      '/explore',
-                    )
-                  }}
-                >
-                  <ChevronRight
-                    size={15}
-                  />
-                </button>
+                {shellPath !== '/explore' && (
+                  <button
+                    type="button"
+                    className="filter-more"
+                    aria-label="Explore JOIN"
+                    onClick={() => {
+                      navigate(
+                        '/explore',
+                      )
+                    }}
+                  >
+                    <ChevronRight
+                      size={15}
+                    />
+                  </button>
+                )}
               </div>
+
+              {shellPath === '/explore' && (
+                <div className="explore-feed-heading">
+                  <div>
+                    <span>DISCOVER</span>
+                    <h2>
+                      Happening in {location.city}
+                    </h2>
+                  </div>
+
+                  <p>
+                    Real plans from your city.
+                  </p>
+                </div>
+              )}
 
               <CityTimeline
                 city={location.city}
