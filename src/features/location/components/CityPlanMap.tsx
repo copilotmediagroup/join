@@ -50,6 +50,13 @@ export function CityPlanMap({
     setLoadError,
   ] = useState(false)
 
+  const [
+    selectedPlan,
+    setSelectedPlan,
+  ] = useState<TimelinePlan | null>(
+    null,
+  )
+
   const mappablePlans =
     useMemo(
       () =>
@@ -67,6 +74,8 @@ export function CityPlanMap({
 
   useEffect(() => {
     let cancelled = false
+
+    setSelectedPlan(null)
 
     async function renderMap() {
       if (
@@ -195,12 +204,23 @@ export function CityPlanMap({
                 position,
               )
 
-              return new AdvancedMarkerElement({
-                map,
-                position,
-                title:
-                  plan.title,
-              })
+              const marker =
+                new AdvancedMarkerElement({
+                  map,
+                  position,
+                  title:
+                    plan.title,
+                  gmpClickable: true,
+                })
+
+              marker.addListener(
+                'click',
+                () => {
+                  setSelectedPlan(plan)
+                },
+              )
+
+              return marker
             },
           )
 
@@ -249,6 +269,43 @@ export function CityPlanMap({
     mappablePlans,
   ])
 
+  const selectedStartsAt =
+    selectedPlan
+      ? new Date(
+          selectedPlan.starts_at,
+        )
+      : null
+
+  const selectedDate =
+    selectedStartsAt
+      ? selectedStartsAt.toLocaleDateString(
+          undefined,
+          {
+            month: 'short',
+            day: 'numeric',
+          },
+        )
+      : ''
+
+  const selectedTime =
+    selectedStartsAt
+      ? selectedStartsAt.toLocaleTimeString(
+          undefined,
+          {
+            hour: 'numeric',
+            minute: '2-digit',
+          },
+        )
+      : ''
+
+  const selectedPrice =
+    selectedPlan
+      ? Number(
+          selectedPlan.price_cents
+          ?? 0,
+        )
+      : 0
+
   if (loadError) {
     return (
       <div className="city-rail-map city-rail-map-fallback">
@@ -266,6 +323,71 @@ export function CityPlanMap({
         className="city-rail-map-canvas"
         aria-label={`${city} live plan map`}
       />
+
+      {selectedPlan ? (
+        <article className="city-map-plan-preview">
+          {selectedPlan.cover_image_url ? (
+            <div className="city-map-plan-preview-image">
+              <img
+                src={selectedPlan.cover_image_url}
+                alt=""
+              />
+            </div>
+          ) : null}
+
+          <div className="city-map-plan-preview-body">
+            <div className="city-map-plan-preview-topline">
+              <span>
+                {selectedDate}
+                {selectedTime
+                  ? ` · ${selectedTime}`
+                  : ''}
+              </span>
+
+              <button
+                type="button"
+                className="city-map-plan-preview-close"
+                aria-label="Close plan preview"
+                onClick={() =>
+                  setSelectedPlan(null)
+                }
+              >
+                ×
+              </button>
+            </div>
+
+            <strong className="city-map-plan-preview-title">
+              {selectedPlan.title}
+            </strong>
+
+            <span className="city-map-plan-preview-location">
+              {selectedPlan.venue_name
+                || `${selectedPlan.city}, ${selectedPlan.state}`}
+            </span>
+
+            <div className="city-map-plan-preview-meta">
+              <span>
+                {selectedPlan.max_attendees
+                  ? `${selectedPlan.joined_count} / ${selectedPlan.max_attendees} joined`
+                  : `${selectedPlan.joined_count} joined`}
+              </span>
+
+              <span>
+                {selectedPrice > 0
+                  ? `${(
+                      selectedPrice
+                      / 100
+                    ).toFixed(
+                      selectedPrice % 100 === 0
+                        ? 0
+                        : 2,
+                    )}`
+                  : 'Free'}
+              </span>
+            </div>
+          </div>
+        </article>
+      ) : null}
 
       <div className="city-rail-map-status">
         {mappablePlans.length === 0
