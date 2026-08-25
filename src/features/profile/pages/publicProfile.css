@@ -424,3 +424,127 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   D5.15 — SOCIAL GRAPH
+   ========================================================= */
+
+.public-profile-social {
+  min-width: 250px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.public-profile-social-stats {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+.public-profile-social-stats > div {
+  min-width: 58px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.public-profile-social-stats strong {
+  color: #fff;
+
+  font-size: 24px;
+  line-height: 1;
+}
+
+.public-profile-social-stats span {
+  color:
+    rgba(255,255,255,.42);
+
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.public-profile-follow {
+  min-width: 118px;
+  min-height: 38px;
+
+  padding:
+    0
+    18px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #f4f7fb;
+  color: #090d12;
+
+  font: inherit;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .05em;
+
+  cursor: pointer;
+
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease,
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.public-profile-follow:hover:not(:disabled) {
+  transform:
+    translateY(-1px);
+}
+
+.public-profile-follow:active:not(:disabled) {
+  transform:
+    scale(.97);
+}
+
+.public-profile-follow.is-following {
+  border:
+    1px solid rgba(255,255,255,.12);
+
+  background:
+    rgba(255,255,255,.055);
+
+  color:
+    rgba(255,255,255,.76);
+}
+
+.public-profile-follow:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.public-profile-self-label {
+  color:
+    rgba(255,255,255,.4);
+
+  font-size: 9px;
+  font-weight: 760;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .public-profile-social {
+    min-width: 0;
+    align-items: center;
+  }
+
+  .public-profile-social-stats {
+    justify-content: center;
+  }
+
+  .public-profile-social-stats > div {
+    align-items: center;
+  }
+}

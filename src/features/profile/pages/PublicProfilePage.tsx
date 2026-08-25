@@ -8,7 +8,12 @@ import {
 
 import {
   useQuery,
+  useQueryClient,
 } from '@tanstack/react-query'
+
+import {
+  useState,
+} from 'react'
 
 import {
   useNavigate,
@@ -19,6 +24,19 @@ import {
   getPublicProfile,
   getPublicProfilePlans,
 } from '../services/publicProfileService'
+
+import {
+  useAuth,
+} from '../../auth/useAuth'
+
+import {
+  useFollowState,
+} from '../../social/hooks/useFollowState'
+
+import {
+  followUser,
+  unfollowUser,
+} from '../../social/services/followService'
 
 import './publicProfile.css'
 
@@ -88,6 +106,18 @@ export function PublicProfilePage() {
   const navigate =
     useNavigate()
 
+  const {
+    user,
+  } = useAuth()
+
+  const queryClient =
+    useQueryClient()
+
+  const [
+    changingFollow,
+    setChangingFollow,
+  ] = useState(false)
+
   const profileQuery =
     useQuery({
       queryKey: [
@@ -119,6 +149,12 @@ export function PublicProfilePage() {
       enabled:
         Boolean(userId),
     })
+
+  const followQuery =
+    useFollowState(
+      user?.id,
+      userId,
+    )
 
   if (
     profileQuery.isLoading
@@ -171,6 +207,70 @@ export function PublicProfilePage() {
     profile.display_name
     || 'JOIN Member'
 
+  const viewingSelf =
+    Boolean(
+      user
+      && userId
+      && user.id === userId,
+    )
+
+  const isFollowing =
+    followQuery.data
+      ?.isFollowing
+    ?? false
+
+  const followerCount =
+    followQuery.data
+      ?.followerCount
+    ?? 0
+
+  const followingCount =
+    followQuery.data
+      ?.followingCount
+    ?? 0
+
+  const handleFollow =
+    async () => {
+      if (
+        !user
+        || !userId
+        || viewingSelf
+      ) {
+        return
+      }
+
+      setChangingFollow(
+        true,
+      )
+
+      try {
+        if (isFollowing) {
+          await unfollowUser(
+            user.id,
+            userId,
+          )
+        } else {
+          await followUser(
+            user.id,
+            userId,
+          )
+        }
+
+        await queryClient
+          .invalidateQueries({
+            queryKey: [
+              'follow-state',
+              user.id,
+              userId,
+            ],
+          })
+      } finally {
+        setChangingFollow(
+          false,
+        )
+      }
+    }
+
   return (
     <main className="public-profile-page">
       <button
@@ -222,16 +322,73 @@ export function PublicProfilePage() {
             </p>
           </div>
 
-          <div className="public-profile-stat">
-            <strong>
-              {plans.length}
-            </strong>
+          <div className="public-profile-social">
+            <div className="public-profile-social-stats">
+              <div>
+                <strong>
+                  {followerCount}
+                </strong>
 
-            <span>
-              {plans.length === 1
-                ? 'published plan'
-                : 'published plans'}
-            </span>
+                <span>
+                  {followerCount === 1
+                    ? 'follower'
+                    : 'followers'}
+                </span>
+              </div>
+
+              <div>
+                <strong>
+                  {followingCount}
+                </strong>
+
+                <span>
+                  following
+                </span>
+              </div>
+
+              <div>
+                <strong>
+                  {plans.length}
+                </strong>
+
+                <span>
+                  {plans.length === 1
+                    ? 'plan'
+                    : 'plans'}
+                </span>
+              </div>
+            </div>
+
+            {!viewingSelf ? (
+              <button
+                type="button"
+                className={[
+                  'public-profile-follow',
+                  isFollowing
+                    ? 'is-following'
+                    : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                disabled={
+                  changingFollow
+                  || followQuery.isLoading
+                }
+                onClick={() =>
+                  void handleFollow()
+                }
+              >
+                {changingFollow
+                  ? '…'
+                  : isFollowing
+                    ? 'Following'
+                    : 'Follow'}
+              </button>
+            ) : (
+              <span className="public-profile-self-label">
+                Your public profile
+              </span>
+            )}
           </div>
         </header>
 
