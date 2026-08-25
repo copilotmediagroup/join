@@ -38,6 +38,10 @@ import {
   unfollowUser,
 } from '../../social/services/followService'
 
+import {
+  createDirectConversation,
+} from '../../messages/services/messageService'
+
 import './publicProfile.css'
 
 function initials(
@@ -116,6 +120,11 @@ export function PublicProfilePage() {
   const [
     changingFollow,
     setChangingFollow,
+  ] = useState(false)
+
+  const [
+    openingMessage,
+    setOpeningMessage,
   ] = useState(false)
 
   const profileQuery =
@@ -271,6 +280,38 @@ export function PublicProfilePage() {
       }
     }
 
+  const handleMessage =
+    async () => {
+      if (
+        !user?.id
+        || !userId
+        || viewingSelf
+        || openingMessage
+      ) {
+        return
+      }
+
+      setOpeningMessage(
+        true,
+      )
+
+      try {
+        const conversationId =
+          await createDirectConversation(
+            user.id,
+            userId,
+          )
+
+        navigate(
+          `/messages?conversation=${conversationId}`,
+        )
+      } finally {
+        setOpeningMessage(
+          false,
+        )
+      }
+    }
+
   return (
     <main className="public-profile-page">
       <button
@@ -360,30 +401,49 @@ export function PublicProfilePage() {
             </div>
 
             {!viewingSelf ? (
-              <button
-                type="button"
-                className={[
-                  'public-profile-follow',
-                  isFollowing
-                    ? 'is-following'
-                    : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-                disabled={
-                  changingFollow
-                  || followQuery.isLoading
-                }
-                onClick={() =>
-                  void handleFollow()
-                }
-              >
-                {changingFollow
-                  ? '…'
-                  : isFollowing
-                    ? 'Following'
-                    : 'Follow'}
-              </button>
+              <div className="public-profile-actions">
+                <button
+                  type="button"
+                  className={[
+                    'public-profile-follow',
+                    isFollowing
+                      ? 'is-following'
+                      : '',
+                  ]
+                    .filter(Boolean)
+                    .join(' ')}
+                  disabled={
+                    changingFollow
+                    || followQuery.isLoading
+                  }
+                  onClick={() =>
+                    void handleFollow()
+                  }
+                >
+                  {changingFollow
+                    ? '…'
+                    : isFollowing
+                      ? 'Following'
+                      : 'Follow'}
+                </button>
+
+                {isFollowing ? (
+                  <button
+                    type="button"
+                    className="public-profile-message"
+                    disabled={
+                      openingMessage
+                    }
+                    onClick={() =>
+                      void handleMessage()
+                    }
+                  >
+                    {openingMessage
+                      ? 'Opening…'
+                      : 'Message'}
+                  </button>
+                ) : null}
+              </div>
             ) : (
               <span className="public-profile-self-label">
                 Your public profile

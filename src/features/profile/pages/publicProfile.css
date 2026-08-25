@@ -548,3 +548,63 @@
     align-items: center;
   }
 }
+
+/* =========================================================
+   D5.15 — MESSAGE ACTION
+   ========================================================= */
+
+.public-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.public-profile-message {
+  min-width: 104px;
+  min-height: 38px;
+
+  padding:
+    0
+    16px;
+
+  border:
+    1px solid rgba(255,255,255,.12);
+
+  border-radius: 10px;
+
+  background:
+    rgba(255,255,255,.045);
+
+  color:
+    rgba(255,255,255,.82);
+
+  font: inherit;
+  font-size: 10px;
+  font-weight: 820;
+  letter-spacing: .04em;
+
+  cursor: pointer;
+
+  transition:
+    transform 140ms ease,
+    background 140ms ease,
+    opacity 140ms ease;
+}
+
+.public-profile-message:hover:not(:disabled) {
+  transform:
+    translateY(-1px);
+
+  background:
+    rgba(255,255,255,.075);
+}
+
+.public-profile-message:active:not(:disabled) {
+  transform:
+    scale(.97);
+}
+
+.public-profile-message:disabled {
+  opacity: .5;
+  cursor: default;
+}
