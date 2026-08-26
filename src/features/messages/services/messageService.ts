@@ -37,6 +37,7 @@ export type ConversationSummary = {
   conversation: ConversationRow
   otherUser: MessageProfile | null
   lastMessage: MessageRow | null
+  isUnread: boolean
 }
 
 async function getProfiles(
@@ -251,6 +252,37 @@ export async function listConversations(
           )
           ?? null
 
+        const viewerMembership =
+          allMembers.find(
+            member =>
+              member.conversation_id
+                === conversation.id
+              &&
+              member.user_id
+                === userId,
+          )
+
+        const isUnread =
+          Boolean(
+            lastMessage
+            &&
+            lastMessage.sender_id
+              !== userId
+            &&
+            (
+              !viewerMembership
+                ?.last_read_at
+              ||
+              new Date(
+                lastMessage.created_at,
+              ).getTime()
+                >
+              new Date(
+                viewerMembership.last_read_at,
+              ).getTime()
+            ),
+          )
+
         return {
           conversation,
 
@@ -263,6 +295,7 @@ export async function listConversations(
               : null,
 
           lastMessage,
+          isUnread,
         }
       },
     )

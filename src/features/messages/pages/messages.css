@@ -505,3 +505,235 @@
     min-height: 520px;
   }
 }
+
+/* =========================================================
+   D5.15-D2 — REALTIME / UNREAD
+   ========================================================= */
+
+.messages-conversation-row.is-unread {
+  background:
+    rgba(255,255,255,.045);
+}
+
+.messages-conversation-row.is-unread
+.messages-row-copy strong {
+  color: #fff;
+  font-weight: 820;
+}
+
+.messages-conversation-row.is-unread
+.messages-row-copy p {
+  color:
+    rgba(255,255,255,.62);
+}
+
+.messages-row-copy strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.messages-unread-dot {
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 auto;
+
+  border-radius: 50%;
+
+  background: #8b5cf6;
+
+  box-shadow:
+    0 0 0 3px rgba(139,92,246,.13);
+}
+
+/* =========================================================
+   D5.15-D2 — TYPING + READ RECEIPTS
+   ========================================================= */
+
+.messages-thread-person
+span.is-typing {
+  color:
+    rgba(171,132,255,.9);
+
+  font-weight: 760;
+}
+
+.messages-read-receipt {
+  display: block;
+
+  margin-top: 4px;
+
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 8px;
+  font-weight: 650;
+
+  text-align: right;
+}
+
+.messages-bubble-row.is-mine
+.messages-read-receipt {
+  color:
+    rgba(10,14,19,.48);
+}
+
+/* =========================================================
+   D5.15-D2 — MESSAGE VIEWPORT REPAIR
+   ========================================================= */
+
+.messages-shell {
+  min-height: 0;
+}
+
+.messages-list-pane,
+.messages-thread-pane {
+  min-height: 0;
+}
+
+.messages-thread-pane {
+  overflow: hidden;
+}
+
+.messages-thread {
+  min-height: 0;
+  flex: 1 1 auto;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    rgba(255,255,255,.18)
+    transparent;
+}
+
+.messages-thread::-webkit-scrollbar {
+  width: 7px;
+}
+
+.messages-thread::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-thread::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+
+  background:
+    rgba(255,255,255,.14);
+}
+
+.messages-thread::-webkit-scrollbar-thumb:hover {
+  background:
+    rgba(255,255,255,.24);
+}
+
+.messages-thread-header {
+  flex: 0 0 auto;
+}
+
+.messages-composer {
+  position: relative;
+  z-index: 5;
+
+  flex: 0 0 auto;
+
+  background:
+    rgba(14,19,26,.98);
+
+  backdrop-filter:
+    blur(16px);
+}
+
+/* =========================================================
+   LIVE TYPING BUBBLE
+   ========================================================= */
+
+.messages-live-typing {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 38px;
+
+  padding:
+    5px
+    20px
+    8px;
+
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 9px;
+}
+
+.messages-typing-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  padding:
+    8px
+    10px;
+
+  border:
+    1px solid rgba(255,255,255,.07);
+
+  border-radius:
+    14px
+    14px
+    14px
+    4px;
+
+  background:
+    rgba(255,255,255,.06);
+}
+
+.messages-typing-bubble span {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.58);
+
+  animation:
+    joinTypingDot
+    1.05s
+    infinite
+    ease-in-out;
+}
+
+.messages-typing-bubble span:nth-child(2) {
+  animation-delay:
+    140ms;
+}
+
+.messages-typing-bubble span:nth-child(3) {
+  animation-delay:
+    280ms;
+}
+
+@keyframes joinTypingDot {
+  0%,
+  60%,
+  100% {
+    transform:
+      translateY(0);
+
+    opacity: .35;
+  }
+
+  30% {
+    transform:
+      translateY(-3px);
+
+    opacity: 1;
+  }
+}
