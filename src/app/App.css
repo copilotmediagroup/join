@@ -6384,3 +6384,2301 @@ button:focus-visible {
   width: 100%;
   height: 100%;
 }
+
+/* =========================================================
+   D5.16 — PEOPLE NEARBY
+   ========================================================= */
+
+.people-nearby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  margin-top: 11px;
+}
+
+.people-nearby-person {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding:
+    8px
+    8px;
+
+  border:
+    1px solid transparent;
+
+  border-radius:
+    12px;
+
+  color: inherit;
+
+  text-align: left;
+
+  background:
+    transparent;
+
+  cursor: pointer;
+
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.people-nearby-person:hover {
+  background:
+    rgba(255,255,255,.045);
+
+  border-color:
+    rgba(255,255,255,.06);
+}
+
+.people-nearby-person:active {
+  transform:
+    scale(.985);
+}
+
+.people-nearby-avatar {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 34px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  border:
+    1px solid rgba(255,255,255,.09);
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(139,92,246,.22),
+      rgba(255,255,255,.06)
+    );
+
+  color:
+    rgba(255,255,255,.88);
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.people-nearby-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.people-nearby-copy {
+  min-width: 0;
+
+  flex: 1 1 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.people-nearby-copy strong {
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.92);
+
+  font-size: 11px;
+  font-weight: 760;
+
+  line-height: 1.15;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-nearby-copy small {
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.37);
+
+  font-size: 8px;
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-nearby-arrow {
+  flex: 0 0 auto;
+
+  color:
+    rgba(255,255,255,.27);
+
+  font-size: 17px;
+  font-weight: 300;
+
+  transition:
+    transform 140ms ease,
+    color 140ms ease;
+}
+
+.people-nearby-person:hover
+.people-nearby-arrow {
+  color:
+    rgba(255,255,255,.65);
+
+  transform:
+    translateX(2px);
+}
+
+/* =========================================================
+   D5.16-C — PEOPLE NEARBY HORIZONTAL CAROUSEL
+   ========================================================= */
+
+.people-nearby-carousel {
+  position: relative;
+
+  margin-top: 12px;
+}
+
+.people-nearby-viewport {
+  position: relative;
+
+  min-width: 0;
+}
+
+.people-nearby-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      5,
+      minmax(0, 1fr)
+    );
+
+  gap: 6px;
+
+  width: 100%;
+}
+
+.people-nearby-tile {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 5px;
+
+  padding:
+    5px
+    1px
+    7px;
+
+  border: 0;
+
+  border-radius: 12px;
+
+  background:
+    transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+
+  transition:
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.people-nearby-tile:hover {
+  background:
+    rgba(255,255,255,.045);
+}
+
+.people-nearby-tile:active {
+  transform:
+    scale(.965);
+}
+
+.people-nearby-tile
+.people-nearby-avatar {
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.10);
+
+  box-shadow:
+    0 6px 16px
+    rgba(0,0,0,.22);
+}
+
+.people-nearby-tile strong {
+  display: block;
+
+  max-width: 100%;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.90);
+
+  font-size: 8px;
+  font-weight: 760;
+
+  line-height: 1.1;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-nearby-tile small {
+  display: block;
+
+  max-width: 100%;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.34);
+
+  font-size: 6.5px;
+  font-weight: 580;
+
+  line-height: 1;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   CAROUSEL ARROWS
+   --------------------------------------------------------- */
+
+.people-carousel-arrow {
+  position: absolute;
+  top: 12px;
+  z-index: 6;
+
+  width: 27px;
+  height: 27px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0;
+
+  border:
+    1px solid
+    rgba(255,255,255,.09);
+
+  border-radius: 50%;
+
+  background:
+    rgba(25,30,38,.94);
+
+  color:
+    rgba(255,255,255,.75);
+
+  box-shadow:
+    0 7px 18px
+    rgba(0,0,0,.30);
+
+  cursor: pointer;
+
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    transform 140ms ease;
+}
+
+.people-carousel-arrow:hover {
+  background:
+    rgba(42,48,58,.98);
+
+  border-color:
+    rgba(255,255,255,.16);
+
+  color: #fff;
+}
+
+.people-carousel-arrow:active {
+  transform:
+    scale(.92);
+}
+
+.people-carousel-arrow.is-left {
+  left: -6px;
+}
+
+.people-carousel-arrow.is-right {
+  right: -6px;
+}
+
+/* ---------------------------------------------------------
+   PAGINATION DOTS
+   --------------------------------------------------------- */
+
+.people-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-height: 12px;
+
+  margin-top: 7px;
+}
+
+.people-carousel-dots button {
+  width: 5px;
+  height: 5px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.20);
+
+  cursor: pointer;
+
+  transition:
+    width 150ms ease,
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.people-carousel-dots button:hover {
+  background:
+    rgba(255,255,255,.43);
+}
+
+.people-carousel-dots button.is-active {
+  width: 13px;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #7651ff,
+      #ad36e7
+    );
+}
+
+/* ---------------------------------------------------------
+   REMOVE OLD VERTICAL-LIST VISUALS
+   --------------------------------------------------------- */
+
+.people-nearby-list {
+  display: none;
+}
+
+@media (
+  max-width: 1180px
+) {
+  .people-nearby-grid {
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      );
+  }
+
+  .people-nearby-grid
+  .people-nearby-tile:nth-child(5) {
+    display: none;
+  }
+}
+
+/* =========================================================
+   D5.16-D — PEOPLE NEARBY CONNECT
+   ========================================================= */
+
+.people-nearby-tile {
+  padding:
+    4px
+    1px
+    6px;
+}
+
+.people-nearby-profile-action {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  padding: 0;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+.people-nearby-profile-action:hover
+.people-nearby-avatar {
+  transform:
+    translateY(-1px)
+    scale(1.035);
+
+  border-color:
+    rgba(166,105,255,.40);
+}
+
+.people-nearby-profile-action
+.people-nearby-avatar {
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+.people-nearby-profile-action strong {
+  display: block;
+
+  max-width: 100%;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.92);
+
+  font-size: 8px;
+  font-weight: 760;
+
+  line-height: 1.1;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-nearby-profile-action small {
+  display: block;
+
+  max-width: 100%;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.34);
+
+  font-size: 6.5px;
+  font-weight: 580;
+
+  line-height: 1;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people-nearby-connect {
+  width: calc(100% - 4px);
+
+  min-height: 20px;
+
+  margin-top: 3px;
+
+  padding:
+    4px
+    3px;
+
+  border:
+    1px solid
+    rgba(143,82,255,.40);
+
+  border-radius:
+    7px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7447ee,
+      #a837d7
+    );
+
+  color: #fff;
+
+  box-shadow:
+    0 4px 10px
+    rgba(105,48,220,.18);
+
+  font-size: 6.5px;
+  font-weight: 780;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    transform 130ms ease,
+    filter 130ms ease,
+    border-color 130ms ease,
+    background 130ms ease;
+}
+
+.people-nearby-connect:hover:not(:disabled) {
+  filter:
+    brightness(1.10);
+}
+
+.people-nearby-connect:active:not(:disabled) {
+  transform:
+    scale(.95);
+}
+
+.people-nearby-connect.is-connected {
+  border-color:
+    rgba(255,255,255,.10);
+
+  background:
+    rgba(255,255,255,.065);
+
+  color:
+    rgba(255,255,255,.65);
+
+  box-shadow: none;
+}
+
+.people-nearby-connect:disabled {
+  cursor: default;
+
+  opacity: .58;
+}
+
+/* =========================================================
+   D5.16-E — PEOPLE NEARBY PREMIUM 4-UP
+   ========================================================= */
+
+.people-nearby-grid {
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 10px;
+}
+
+.people-nearby-tile {
+  gap: 7px;
+
+  padding:
+    7px
+    2px
+    9px;
+}
+
+.people-nearby-profile-action {
+  gap: 7px;
+}
+
+.people-nearby-tile
+.people-nearby-avatar {
+  width: 48px;
+  height: 48px;
+
+  flex:
+    0
+    0
+    48px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.12);
+
+  box-shadow:
+    0
+    8px
+    22px
+    rgba(0,0,0,.28);
+}
+
+.people-nearby-profile-action strong {
+  font-size: 9.5px;
+  font-weight: 780;
+
+  line-height: 1.12;
+}
+
+.people-nearby-profile-action small {
+  font-size: 7.3px;
+
+  line-height: 1.05;
+}
+
+.people-nearby-connect {
+  width: 100%;
+
+  min-height: 24px;
+
+  margin-top: 5px;
+
+  padding:
+    5px
+    5px;
+
+  border-radius:
+    8px;
+
+  font-size: 7.5px;
+  font-weight: 800;
+
+  box-shadow:
+    0
+    5px
+    14px
+    rgba(105,48,220,.22);
+}
+
+.people-nearby-carousel {
+  margin-top: 14px;
+}
+
+.people-nearby-viewport {
+  padding:
+    0
+    2px;
+}
+
+.people-carousel-arrow {
+  top: 17px;
+
+  width: 29px;
+  height: 29px;
+}
+
+.people-carousel-arrow.is-left {
+  left: -8px;
+}
+
+.people-carousel-arrow.is-right {
+  right: -8px;
+}
+
+.people-carousel-dots {
+  margin-top: 9px;
+
+  min-height: 13px;
+}
+
+.people-carousel-dots button {
+  width: 6px;
+  height: 6px;
+}
+
+.people-carousel-dots button.is-active {
+  width: 15px;
+}
+
+/* keep the rail card compact but give the people section room */
+.city-rail-card
+.people-nearby-carousel {
+  padding-bottom: 1px;
+}
+
+/* override prior responsive 5th-item rule */
+@media (
+  max-width: 1180px
+) {
+  .people-nearby-grid {
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      );
+  }
+
+  .people-nearby-grid
+  .people-nearby-tile:nth-child(5) {
+    display: flex;
+  }
+}
+
+/* =========================================================
+   D5.16-F — PEOPLE NEARBY MOCK-DIMENSION MATCH
+   Reference target:
+   - 4 profiles per page
+   - 60px avatars
+   - larger identity typography
+   - 30px Connect controls
+   - premium spacing matching reference
+   ========================================================= */
+
+.city-rail-card:has(.people-nearby-carousel) {
+  padding:
+    16px
+    14px
+    17px;
+}
+
+/* ---------------------------------------------------------
+   SECTION HEADER
+   --------------------------------------------------------- */
+
+.city-rail-card:has(.people-nearby-carousel)
+.rail-title {
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing:
+    .035em;
+}
+
+.city-rail-card:has(.people-nearby-carousel)
+> p {
+  margin-top: 5px;
+
+  font-size: 8.5px;
+  line-height: 1.35;
+}
+
+/* ---------------------------------------------------------
+   CAROUSEL FRAME
+   --------------------------------------------------------- */
+
+.people-nearby-carousel {
+  margin-top: 16px;
+
+  padding:
+    0
+    1px
+    1px;
+}
+
+.people-nearby-viewport {
+  padding:
+    0
+    3px;
+}
+
+/* EXACTLY FOUR PEOPLE */
+
+.people-nearby-grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 12px;
+}
+
+/* ---------------------------------------------------------
+   PERSON TILE
+   --------------------------------------------------------- */
+
+.people-nearby-tile {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    4px
+    0
+    7px;
+
+  border-radius: 12px;
+}
+
+.people-nearby-profile-action {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 0;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------
+   PROFILE IMAGE — MOCK DIMENSION
+   --------------------------------------------------------- */
+
+.people-nearby-tile
+.people-nearby-avatar {
+  width: 60px;
+  height: 60px;
+
+  min-width: 60px;
+  min-height: 60px;
+
+  flex:
+    0
+    0
+    60px;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255,255,255,.14);
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(118,81,255,.24),
+      rgba(255,255,255,.07)
+    );
+
+  box-shadow:
+    0
+    9px
+    24px
+    rgba(0,0,0,.32);
+
+  font-size: 15px;
+  font-weight: 720;
+
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.people-nearby-tile
+.people-nearby-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.people-nearby-profile-action:hover
+.people-nearby-avatar {
+  transform:
+    translateY(-2px)
+    scale(1.025);
+
+  border-color:
+    rgba(164,92,255,.48);
+
+  box-shadow:
+    0
+    11px
+    28px
+    rgba(0,0,0,.36);
+}
+
+/* ---------------------------------------------------------
+   NAME
+   --------------------------------------------------------- */
+
+.people-nearby-profile-action strong {
+  width: 100%;
+  max-width: 100%;
+
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.96);
+
+  font-size: 10.5px;
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   LOCATION
+   --------------------------------------------------------- */
+
+.people-nearby-profile-action small {
+  width: 100%;
+  max-width: 100%;
+
+  display: block;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.46);
+
+  font-size: 8px;
+  font-weight: 560;
+
+  line-height: 1.1;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   CONNECT BUTTON — MOCK DIMENSION
+   --------------------------------------------------------- */
+
+.people-nearby-connect {
+  width: 100%;
+
+  height: 30px;
+  min-height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 3px;
+
+  padding:
+    0
+    7px;
+
+  border:
+    1px solid
+    rgba(147,84,255,.48);
+
+  border-radius:
+    9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7348ee 0%,
+      #9d37df 100%
+    );
+
+  color: #fff;
+
+  box-shadow:
+    0
+    6px
+    15px
+    rgba(104,48,218,.26);
+
+  font-size: 8.5px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    transform 130ms ease,
+    filter 130ms ease,
+    background 130ms ease,
+    border-color 130ms ease,
+    box-shadow 130ms ease;
+}
+
+.people-nearby-connect:hover:not(:disabled) {
+  filter:
+    brightness(1.10);
+
+  box-shadow:
+    0
+    8px
+    18px
+    rgba(104,48,218,.34);
+}
+
+.people-nearby-connect:active:not(:disabled) {
+  transform:
+    scale(.955);
+}
+
+.people-nearby-connect.is-connected {
+  border-color:
+    rgba(255,255,255,.12);
+
+  background:
+    rgba(255,255,255,.065);
+
+  color:
+    rgba(255,255,255,.72);
+
+  box-shadow:
+    inset
+    0
+    0
+    0
+    1px
+    rgba(255,255,255,.025);
+}
+
+/* ---------------------------------------------------------
+   CAROUSEL ARROWS
+   --------------------------------------------------------- */
+
+.people-carousel-arrow {
+  top: 18px;
+
+  width: 31px;
+  height: 31px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.11);
+
+  background:
+    rgba(24,29,37,.96);
+
+  box-shadow:
+    0
+    8px
+    20px
+    rgba(0,0,0,.32);
+}
+
+.people-carousel-arrow.is-left {
+  left: -9px;
+}
+
+.people-carousel-arrow.is-right {
+  right: -9px;
+}
+
+/* ---------------------------------------------------------
+   CAROUSEL DOTS
+   --------------------------------------------------------- */
+
+.people-carousel-dots {
+  min-height: 14px;
+
+  margin-top: 10px;
+
+  gap: 6px;
+}
+
+.people-carousel-dots button {
+  width: 6px;
+  height: 6px;
+}
+
+.people-carousel-dots button.is-active {
+  width: 16px;
+  height: 6px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #744aff,
+      #a338de
+    );
+}
+
+/* ---------------------------------------------------------
+   PREVENT OLD RESPONSIVE CSS FROM SHRINKING 4-UP
+   --------------------------------------------------------- */
+
+@media (
+  max-width: 1180px
+) {
+  .people-nearby-grid {
+    grid-template-columns:
+      repeat(
+        4,
+        minmax(0, 1fr)
+      );
+
+    gap: 12px;
+  }
+
+  .people-nearby-grid
+  .people-nearby-tile:nth-child(5) {
+    display: flex;
+  }
+}
+
+/* =========================================================
+   D5.17-A — JOIN CITY PULSE HERO
+   ========================================================= */
+
+.city-pulse {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(230px, .78fr)
+    minmax(430px, 1.6fr);
+
+  align-items: center;
+
+  gap: 26px;
+
+  min-height: 132px;
+
+  margin:
+    14px
+    0
+    15px;
+
+  padding:
+    17px
+    20px;
+
+  overflow: hidden;
+
+  border:
+    1px solid
+    rgba(255,255,255,.075);
+
+  border-radius:
+    18px;
+
+  background:
+    linear-gradient(
+      112deg,
+      rgba(20,24,32,.96),
+      rgba(13,16,22,.96)
+    );
+
+  box-shadow:
+    0
+    16px
+    42px
+    rgba(0,0,0,.16);
+}
+
+.city-pulse::before {
+  content: '';
+
+  position: absolute;
+
+  width: 220px;
+  height: 220px;
+
+  left: -85px;
+  top: -115px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(119,65,239,.19),
+      transparent 68%
+    );
+
+  pointer-events: none;
+}
+
+.city-pulse::after {
+  content: '';
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  right: -70px;
+  bottom: -115px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(210,50,185,.11),
+      transparent 68%
+    );
+
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------
+   LEFT — CITY IDENTITY
+   --------------------------------------------------------- */
+
+.city-pulse-copy {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+}
+
+.city-pulse-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-bottom: 6px;
+
+  color:
+    #a96bff;
+
+  font-size: 9px;
+  font-weight: 850;
+
+  letter-spacing:
+    .09em;
+}
+
+.city-pulse-copy > strong {
+  display: block;
+
+  max-width: 330px;
+
+  color:
+    rgba(255,255,255,.97);
+
+  font-size: 19px;
+  font-weight: 790;
+
+  line-height: 1.08;
+
+  letter-spacing:
+    -.025em;
+}
+
+.city-pulse-copy > p {
+  max-width: 340px;
+
+  margin:
+    7px
+    0
+    0;
+
+  color:
+    rgba(255,255,255,.42);
+
+  font-size: 9px;
+
+  line-height: 1.45;
+}
+
+.city-pulse-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-top: 11px;
+
+  color:
+    rgba(255,255,255,.43);
+
+  font-size: 8px;
+  font-weight: 580;
+}
+
+.city-pulse-stats span {
+  white-space: nowrap;
+}
+
+.city-pulse-stats b {
+  color:
+    rgba(255,255,255,.88);
+
+  font-weight: 780;
+}
+
+.city-pulse-stats i {
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.18);
+}
+
+/* ---------------------------------------------------------
+   RIGHT — SOCIAL PULSE
+   --------------------------------------------------------- */
+
+.city-pulse-social {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.city-pulse-people {
+  min-width: 0;
+
+  flex:
+    1
+    1
+    auto;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 12px;
+
+  overflow: hidden;
+}
+
+.city-pulse-person {
+  width: 62px;
+  min-width: 62px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 0;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  color: inherit;
+
+  cursor: pointer;
+}
+
+.city-pulse-avatar-shell {
+  position: relative;
+
+  display: block;
+
+  width: 56px;
+  height: 56px;
+
+  padding: 2px;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      145deg,
+      #7148f1,
+      #dc3b9d,
+      #ef9154
+    );
+
+  box-shadow:
+    0
+    8px
+    19px
+    rgba(0,0,0,.25);
+
+  transition:
+    transform 150ms ease,
+    filter 150ms ease;
+}
+
+.city-pulse-person:hover
+.city-pulse-avatar-shell {
+  transform:
+    translateY(-2px)
+    scale(1.025);
+
+  filter:
+    brightness(1.08);
+}
+
+.city-pulse-avatar {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  border:
+    2px solid
+    #11151c;
+
+  border-radius: 50%;
+
+  background:
+    #242934;
+
+  color:
+    rgba(255,255,255,.90);
+
+  font-size: 13px;
+  font-weight: 780;
+}
+
+.city-pulse-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.city-pulse-person > strong {
+  width: 100%;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.88);
+
+  font-size: 8px;
+  font-weight: 760;
+
+  line-height: 1.1;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.city-pulse-person > small {
+  width: 100%;
+
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.32);
+
+  font-size: 6.5px;
+  font-weight: 560;
+
+  text-align: center;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------
+   YOUR PULSE / CREATE
+   --------------------------------------------------------- */
+
+.city-pulse-me
+.city-pulse-avatar-shell {
+  background:
+    rgba(255,255,255,.10);
+}
+
+.city-pulse-add {
+  position: absolute;
+
+  right: -1px;
+  bottom: 0;
+
+  width: 19px;
+  height: 19px;
+
+  display: grid;
+  place-items: center;
+
+  border:
+    2px solid
+    #12161d;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7248ee,
+      #b234d0
+    );
+
+  color: #fff;
+}
+
+/* ---------------------------------------------------------
+   EXPLORE CTA
+   --------------------------------------------------------- */
+
+.city-pulse-action {
+  height: 34px;
+
+  flex:
+    0
+    0
+    auto;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding:
+    0
+    12px;
+
+  border:
+    1px solid
+    rgba(151,91,255,.32);
+
+  border-radius:
+    10px;
+
+  background:
+    rgba(123,70,236,.10);
+
+  color:
+    #b786ff;
+
+  font-size: 8px;
+  font-weight: 780;
+
+  cursor: pointer;
+
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.city-pulse-action:hover {
+  background:
+    rgba(123,70,236,.18);
+
+  border-color:
+    rgba(151,91,255,.48);
+}
+
+.city-pulse-action:active {
+  transform:
+    scale(.97);
+}
+
+/* ---------------------------------------------------------
+   RESPONSIVE DESKTOP COMPACTION
+   --------------------------------------------------------- */
+
+@media (
+  max-width: 1280px
+) {
+  .city-pulse {
+    grid-template-columns:
+      minmax(210px, .8fr)
+      minmax(360px, 1.4fr);
+
+    gap: 18px;
+  }
+
+  .city-pulse-people {
+    gap: 8px;
+  }
+
+  .city-pulse-person {
+    width: 56px;
+    min-width: 56px;
+  }
+
+  .city-pulse-avatar-shell {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+/* =========================================================
+   D5.17-B — LIVE ACTIVITY PULSE
+   ========================================================= */
+
+.city-pulse-live {
+  grid-template-columns:
+    minmax(220px, .72fr)
+    minmax(390px, 1.28fr)
+    minmax(260px, .88fr);
+
+  align-items: stretch;
+
+  gap: 22px;
+
+  min-height: 164px;
+
+  padding:
+    20px
+    21px;
+
+  background:
+    radial-gradient(
+      circle at 47% -80%,
+      rgba(122,73,247,.13),
+      transparent 42%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(20,24,32,.98),
+      rgba(12,15,21,.98)
+    );
+}
+
+/* ---------------------------------------------------------
+   LIVE EYEBROW
+   --------------------------------------------------------- */
+
+.city-pulse-live
+.city-pulse-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.city-pulse-live-dot {
+  width: 6px;
+  height: 6px;
+
+  flex: 0 0 6px;
+
+  border-radius: 50%;
+
+  background:
+    #39d978;
+
+  box-shadow:
+    0
+    0
+    0
+    4px
+    rgba(57,217,120,.08),
+    0
+    0
+    12px
+    rgba(57,217,120,.45);
+
+  animation:
+    joinPulseLiveDot
+    2.1s
+    ease-in-out
+    infinite;
+}
+
+@keyframes joinPulseLiveDot {
+  0%,
+  100% {
+    opacity: .72;
+
+    transform:
+      scale(.9);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      scale(1.12);
+  }
+}
+
+.city-pulse-live
+.city-pulse-copy > strong {
+  font-size: 22px;
+
+  line-height: 1.05;
+}
+
+.city-pulse-live
+.city-pulse-copy > p {
+  font-size: 9.5px;
+
+  line-height: 1.42;
+}
+
+.city-pulse-live
+.city-pulse-stats {
+  margin-top: 14px;
+
+  font-size: 8.5px;
+}
+
+/* ---------------------------------------------------------
+   ACTIVITY STORIES
+   --------------------------------------------------------- */
+
+.city-pulse-stories {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding:
+    0
+    2px;
+}
+
+.city-pulse-story-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 11px;
+}
+
+.city-pulse-story-heading > span {
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 7.5px;
+  font-weight: 800;
+
+  letter-spacing:
+    .09em;
+}
+
+.city-pulse-story-heading button {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 4px;
+
+  padding: 0;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  color:
+    #9f6cf5;
+
+  font-size: 7.5px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.city-pulse-live
+.city-pulse-people {
+  gap: 15px;
+
+  overflow: visible;
+}
+
+.city-pulse-live
+.city-pulse-person {
+  width: 70px;
+  min-width: 70px;
+
+  gap: 5px;
+}
+
+.city-pulse-live
+.city-pulse-avatar-shell {
+  width: 62px;
+  height: 62px;
+
+  padding: 2px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(115,73,241,.78),
+      rgba(214,59,157,.78),
+      rgba(237,139,80,.70)
+    );
+}
+
+.city-pulse-live
+.city-pulse-person.is-active
+.city-pulse-avatar-shell {
+  animation:
+    joinPulseStoryRing
+    3.2s
+    ease-in-out
+    infinite;
+}
+
+@keyframes joinPulseStoryRing {
+  0%,
+  100% {
+    box-shadow:
+      0
+      8px
+      19px
+      rgba(0,0,0,.26),
+      0
+      0
+      0
+      0
+      rgba(157,78,255,0);
+  }
+
+  50% {
+    box-shadow:
+      0
+      10px
+      25px
+      rgba(0,0,0,.30),
+      0
+      0
+      0
+      5px
+      rgba(157,78,255,.07);
+  }
+}
+
+.city-pulse-live
+.city-pulse-person > strong {
+  font-size: 8.8px;
+}
+
+.city-pulse-live
+.city-pulse-person > small {
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 7px;
+}
+
+.city-pulse-presence {
+  position: absolute;
+
+  right: 1px;
+  bottom: 3px;
+
+  width: 12px;
+  height: 12px;
+
+  border:
+    2px solid
+    #12161d;
+
+  border-radius: 50%;
+
+  background:
+    #3bd36f;
+
+  box-shadow:
+    0
+    0
+    9px
+    rgba(59,211,111,.43);
+}
+
+/* ---------------------------------------------------------
+   LIVE PLAN PANEL
+   --------------------------------------------------------- */
+
+.city-pulse-now {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding-left: 19px;
+
+  border-left:
+    1px solid
+    rgba(255,255,255,.065);
+}
+
+.city-pulse-now-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 9px;
+}
+
+.city-pulse-radio {
+  position: relative;
+
+  width: 22px;
+  height: 22px;
+
+  flex: 0 0 22px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    rgba(55,210,111,.09);
+}
+
+.city-pulse-radio::before,
+.city-pulse-radio::after {
+  content: '';
+
+  position: absolute;
+
+  border:
+    1px solid
+    rgba(55,210,111,.22);
+
+  border-radius: 50%;
+
+  animation:
+    joinPulseRadio
+    2.4s
+    ease-out
+    infinite;
+}
+
+.city-pulse-radio::before {
+  width: 18px;
+  height: 18px;
+}
+
+.city-pulse-radio::after {
+  width: 26px;
+  height: 26px;
+
+  animation-delay:
+    1.2s;
+}
+
+.city-pulse-radio > span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background:
+    #38d66f;
+}
+
+@keyframes joinPulseRadio {
+  0% {
+    opacity: .9;
+
+    transform:
+      scale(.62);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      scale(1.22);
+  }
+}
+
+.city-pulse-now-heading div {
+  min-width: 0;
+}
+
+.city-pulse-now-heading small {
+  display: block;
+
+  color:
+    #52da81;
+
+  font-size: 7px;
+  font-weight: 820;
+
+  letter-spacing:
+    .08em;
+}
+
+.city-pulse-now-heading strong {
+  display: block;
+
+  margin-top: 2px;
+
+  color:
+    rgba(255,255,255,.88);
+
+  font-size: 10px;
+  font-weight: 750;
+}
+
+/* ---------------------------------------------------------
+   LIVE PLAN CARD
+   --------------------------------------------------------- */
+
+.city-pulse-plan {
+  width: 100%;
+
+  display: block;
+
+  padding:
+    11px
+    12px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.07);
+
+  border-radius:
+    12px;
+
+  background:
+    rgba(255,255,255,.035);
+
+  color: inherit;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.city-pulse-plan:hover {
+  background:
+    rgba(255,255,255,.055);
+
+  border-color:
+    rgba(150,91,255,.20);
+
+  transform:
+    translateY(-1px);
+}
+
+.city-pulse-plan-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 9px;
+}
+
+.city-pulse-plan-main strong {
+  min-width: 0;
+
+  overflow: hidden;
+
+  color:
+    #fff;
+
+  font-size: 10.5px;
+  font-weight: 780;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.city-pulse-plan-main span {
+  flex: 0 0 auto;
+
+  padding:
+    4px
+    6px;
+
+  border-radius:
+    999px;
+
+  background:
+    rgba(57,214,111,.10);
+
+  color:
+    #51dc82;
+
+  font-size: 6.8px;
+  font-weight: 760;
+}
+
+.city-pulse-plan-meta {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap:
+    5px
+    9px;
+
+  margin-top: 8px;
+}
+
+.city-pulse-plan-meta span {
+  min-width: 0;
+
+  display: inline-flex;
+  align-items: center;
+
+  gap: 4px;
+
+  color:
+    rgba(255,255,255,.40);
+
+  font-size: 7px;
+  font-weight: 560;
+}
+
+.city-pulse-plan-meta svg {
+  flex: 0 0 auto;
+
+  color:
+    rgba(167,108,255,.72);
+}
+
+.city-pulse-plan-view {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 5px;
+
+  margin-top: 9px;
+
+  color:
+    #a773fb;
+
+  font-size: 7.5px;
+  font-weight: 760;
+}
+
+/* ---------------------------------------------------------
+   EMPTY LIVE STATE
+   --------------------------------------------------------- */
+
+.city-pulse-empty-live {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding:
+    10px
+    11px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.065);
+
+  border-radius:
+    11px;
+
+  background:
+    rgba(255,255,255,.028);
+
+  color:
+    rgba(255,255,255,.62);
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.city-pulse-empty-live > span {
+  min-width: 0;
+
+  flex: 1;
+}
+
+.city-pulse-empty-live strong,
+.city-pulse-empty-live small {
+  display: block;
+}
+
+.city-pulse-empty-live strong {
+  color:
+    rgba(255,255,255,.82);
+
+  font-size: 9px;
+}
+
+.city-pulse-empty-live small {
+  margin-top: 2px;
+
+  color:
+    rgba(255,255,255,.36);
+
+  font-size: 7px;
+}
+
+/* ---------------------------------------------------------
+   DESKTOP COMPACTION
+   --------------------------------------------------------- */
+
+@media (
+  max-width: 1380px
+) {
+  .city-pulse-live {
+    grid-template-columns:
+      minmax(200px, .7fr)
+      minmax(330px, 1.2fr)
+      minmax(235px, .82fr);
+
+    gap: 15px;
+
+    padding:
+      18px
+      17px;
+  }
+
+  .city-pulse-live
+  .city-pulse-people {
+    gap: 9px;
+  }
+
+  .city-pulse-live
+  .city-pulse-person {
+    width: 60px;
+    min-width: 60px;
+  }
+
+  .city-pulse-live
+  .city-pulse-avatar-shell {
+    width: 54px;
+    height: 54px;
+  }
+
+  .city-pulse-now {
+    padding-left: 14px;
+  }
+}

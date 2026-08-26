@@ -42,6 +42,10 @@ import {
   type TimelineFilter,
 } from '../features/plans/components/CityTimeline'
 
+import {
+  CityPulse,
+} from '../features/location/components/CityPulse'
+
 import './App.css'
 
 const navItems = [
@@ -725,7 +729,14 @@ export default function App() {
                 </section>
               )}
 
-              <div
+              {shellPath === '/' ? (
+            <CityPulse
+              city={location.city}
+              state={location.state}
+            />
+          ) : null}
+
+          <div
                 className={
                   shellPath === '/explore'
                     ? 'filters explore-filters'
