@@ -737,3 +737,287 @@ span.is-typing {
     opacity: 1;
   }
 }
+
+/* =========================================================
+   D5.18-A3 — MESSAGE MEDIA
+   ========================================================= */
+
+.messages-composer {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.messages-composer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.messages-composer-row > input:not(.messages-file-input) {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.messages-file-input {
+  display: none;
+}
+
+.messages-attach-button,
+.messages-send-button,
+.messages-attachment-remove {
+  flex: 0 0 auto;
+}
+
+.messages-attach-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,255,255,.045);
+
+  color:
+    rgba(255,255,255,.62);
+
+  cursor: pointer;
+
+  transition:
+    transform 120ms ease,
+    background 120ms ease,
+    color 120ms ease,
+    border-color 120ms ease;
+}
+
+.messages-attach-button:hover:not(:disabled) {
+  border-color:
+    rgba(255,255,255,.16);
+
+  background:
+    rgba(255,255,255,.08);
+
+  color:
+    rgba(255,255,255,.9);
+}
+
+.messages-attach-button:active:not(:disabled) {
+  transform:
+    scale(.94);
+}
+
+.messages-attach-button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.messages-attachment-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  max-width: 420px;
+
+  padding:
+    9px
+    10px;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  border-radius: 12px;
+
+  background:
+    rgba(255,255,255,.045);
+}
+
+.messages-attachment-preview-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  flex: 0 0 auto;
+
+  border-radius: 9px;
+
+  background:
+    rgba(255,255,255,.07);
+
+  color:
+    rgba(255,255,255,.72);
+}
+
+.messages-attachment-preview-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.messages-attachment-preview-copy strong {
+  overflow: hidden;
+
+  color:
+    rgba(255,255,255,.86);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.messages-attachment-preview-copy span {
+  color:
+    rgba(255,255,255,.38);
+
+  font-size: 8px;
+}
+
+.messages-attachment-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 28px;
+  height: 28px;
+
+  padding: 0;
+
+  border: 0;
+  border-radius: 50%;
+
+  background:
+    transparent;
+
+  color:
+    rgba(255,255,255,.45);
+
+  cursor: pointer;
+}
+
+.messages-attachment-remove:hover {
+  background:
+    rgba(255,255,255,.07);
+
+  color:
+    rgba(255,255,255,.82);
+}
+
+.messages-media-error {
+  width: 100%;
+
+  color:
+    #ff9b9b;
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.messages-media {
+  margin-top: 7px;
+}
+
+.messages-media-image-link {
+  display: block;
+
+  overflow: hidden;
+
+  border-radius: 10px;
+}
+
+.messages-media-image {
+  display: block;
+
+  width: auto;
+  max-width: 100%;
+  max-height: 360px;
+
+  border-radius: 10px;
+
+  object-fit: cover;
+}
+
+.messages-media-video {
+  display: block;
+
+  width: min(
+    100%,
+    440px
+  );
+  max-height: 360px;
+
+  border-radius: 10px;
+
+  background: #000;
+}
+
+.messages-media-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  min-width: 190px;
+  max-width: 320px;
+
+  padding:
+    10px
+    11px;
+
+  border:
+    1px solid rgba(255,255,255,.08);
+
+  border-radius: 10px;
+
+  background:
+    rgba(255,255,255,.05);
+
+  color: inherit;
+
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.messages-media-file span {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.messages-bubble-row.is-mine
+.messages-media-file {
+  border-color:
+    rgba(10,14,19,.1);
+
+  background:
+    rgba(10,14,19,.055);
+}
+
+@media (max-width: 760px) {
+  .messages-attachment-preview {
+    max-width: 100%;
+  }
+
+  .messages-media-image,
+  .messages-media-video {
+    max-height: 280px;
+  }
+}

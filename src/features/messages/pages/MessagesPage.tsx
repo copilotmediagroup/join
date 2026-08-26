@@ -1,7 +1,11 @@
 import {
   ArrowLeft,
+  FileText,
+  Image,
   MessageCircle,
+  Paperclip,
   Send,
+  X,
 } from 'lucide-react'
 
 import {
@@ -41,6 +45,13 @@ import {
   markConversationRead,
   sendMessage,
 } from '../services/messageService'
+
+import {
+  getMessageAttachments,
+  uploadMessageAttachment,
+  validateMessageMediaFile,
+  type MessageAttachment,
+} from '../services/messageMediaService'
 
 import './messages.css'
 
@@ -147,6 +158,21 @@ export function MessagesPage() {
   ] = useState(false)
 
   const [
+    pendingFile,
+    setPendingFile,
+  ] = useState<File | null>(null)
+
+  const [
+    mediaError,
+    setMediaError,
+  ] = useState<string | null>(null)
+
+  const fileInputRef =
+    useRef<HTMLInputElement | null>(
+      null,
+    )
+
+  const [
     otherUserTyping,
     setOtherUserTyping,
   ] = useState(false)
@@ -209,6 +235,40 @@ export function MessagesPage() {
           user?.id
           && selectedConversationId,
         ),
+    })
+
+  const attachmentMessageIds =
+    (
+      messagesQuery.data
+      ?? []
+    ).map(
+      message =>
+        message.id,
+    )
+
+  const attachmentsQuery =
+    useQuery({
+      queryKey: [
+        'message-attachments',
+        selectedConversationId,
+      ],
+
+      queryFn: () =>
+        getMessageAttachments(
+          attachmentMessageIds,
+        ),
+
+      enabled:
+        Boolean(
+          user?.id
+          && selectedConversationId
+          && attachmentMessageIds
+            .length > 0,
+        ),
+
+      placeholderData:
+        previousData =>
+          previousData,
     })
 
   const membersQuery =
@@ -591,6 +651,13 @@ export function MessagesPage() {
     messagesQuery.data
     ?? []
 
+  const attachmentsByMessage =
+    attachmentsQuery.data
+    ?? new Map<
+      string,
+      MessageAttachment[]
+    >()
+
   useEffect(
     () => {
       const thread =
@@ -616,6 +683,23 @@ export function MessagesPage() {
       selectedConversationId,
       messages.length,
       otherUserTyping,
+    ],
+  )
+
+  useEffect(
+    () => {
+      setPendingFile(null)
+      setMediaError(null)
+
+      if (
+        fileInputRef.current
+      ) {
+        fileInputRef.current.value =
+          ''
+      }
+    },
+    [
+      selectedConversationId,
     ],
   )
 
@@ -646,6 +730,52 @@ export function MessagesPage() {
       })
     }
 
+  const handleFileSelect =
+    (
+      file: File | null,
+    ) => {
+      if (!file) {
+        return
+      }
+
+      try {
+        validateMessageMediaFile(
+          file,
+        )
+
+        setMediaError(null)
+        setPendingFile(file)
+      } catch (error) {
+        setPendingFile(null)
+
+        setMediaError(
+          error instanceof Error
+            ? error.message
+            : 'This file cannot be attached.',
+        )
+
+        if (
+          fileInputRef.current
+        ) {
+          fileInputRef.current.value =
+            ''
+        }
+      }
+    }
+
+  const clearPendingFile =
+    () => {
+      setPendingFile(null)
+      setMediaError(null)
+
+      if (
+        fileInputRef.current
+      ) {
+        fileInputRef.current.value =
+          ''
+      }
+    }
+
   const handleSubmit =
     async (
       event:
@@ -656,8 +786,11 @@ export function MessagesPage() {
       if (
         !user?.id
         || !selectedConversationId
-        || !draft.trim()
         || sending
+        || (
+          !draft.trim()
+          && !pendingFile
+        )
       ) {
         return
       }
@@ -665,16 +798,72 @@ export function MessagesPage() {
       const body =
         draft.trim()
 
+      const messageBody =
+        body
+        || pendingFile?.name
+        || 'Attachment'
+
       setSending(true)
+      setMediaError(null)
 
       try {
-        await sendMessage(
-          selectedConversationId,
-          user.id,
-          body,
+        const sentMessage =
+          await sendMessage(
+            selectedConversationId,
+            user.id,
+            messageBody,
+          )
+
+        queryClient.setQueryData(
+          [
+            'conversation-messages',
+            selectedConversationId,
+          ],
+          (
+            current:
+              import('../services/messageService')
+                .MessageRow[]
+              | undefined,
+          ) => {
+            const existing =
+              current
+              ?? []
+
+            if (
+              existing.some(
+                message =>
+                  message.id
+                  === sentMessage.id,
+              )
+            ) {
+              return existing
+            }
+
+            return [
+              ...existing,
+              sentMessage,
+            ]
+          },
         )
 
+        if (pendingFile) {
+          await uploadMessageAttachment({
+            messageId:
+              sentMessage.id,
+
+            conversationId:
+              selectedConversationId,
+
+            uploaderId:
+              user.id,
+
+            file:
+              pendingFile,
+          })
+        }
+
         setDraft('')
+        clearPendingFile()
 
         typingActiveRef.current =
           false
@@ -696,13 +885,15 @@ export function MessagesPage() {
         )
 
         await Promise.all([
-          queryClient
-            .invalidateQueries({
-              queryKey: [
-                'conversation-messages',
-                selectedConversationId,
-              ],
-            }),
+          pendingFile
+            ? queryClient
+                .invalidateQueries({
+                  queryKey: [
+                    'message-attachments',
+                    selectedConversationId,
+                  ],
+                })
+            : Promise.resolve(),
 
           queryClient
             .invalidateQueries({
@@ -712,6 +903,17 @@ export function MessagesPage() {
               ],
             }),
         ])
+      } catch (error) {
+        console.error(
+          'Message send failed',
+          error,
+        )
+
+        setMediaError(
+          error instanceof Error
+            ? error.message
+            : 'Message could not be sent.',
+        )
       } finally {
         setSending(false)
       }
@@ -986,9 +1188,79 @@ export function MessagesPage() {
                             .join(' ')}
                         >
                           <div className="messages-bubble">
-                            <p>
-                              {message.body}
-                            </p>
+                            {message.body ? (
+                              <p>
+                                {message.body}
+                              </p>
+                            ) : null}
+
+                            {(
+                              attachmentsByMessage
+                                .get(
+                                  message.id,
+                                )
+                              ?? []
+                            ).map(
+                              attachment => (
+                                <div
+                                  key={
+                                    attachment.id
+                                  }
+                                  className="messages-media"
+                                >
+                                  {attachment.media_type
+                                    === 'image' ? (
+                                    <a
+                                      href={
+                                        attachment.signedUrl
+                                      }
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="messages-media-image-link"
+                                    >
+                                      <img
+                                        src={
+                                          attachment.signedUrl
+                                        }
+                                        alt={
+                                          attachment.file_name
+                                        }
+                                        className="messages-media-image"
+                                      />
+                                    </a>
+                                  ) : attachment.media_type
+                                    === 'video' ? (
+                                    <video
+                                      src={
+                                        attachment.signedUrl
+                                      }
+                                      controls
+                                      preload="metadata"
+                                      className="messages-media-video"
+                                    />
+                                  ) : (
+                                    <a
+                                      href={
+                                        attachment.signedUrl
+                                      }
+                                      target="_blank"
+                                      rel="noreferrer"
+                                      className="messages-media-file"
+                                    >
+                                      <FileText
+                                        size={18}
+                                      />
+
+                                      <span>
+                                        {
+                                          attachment.file_name
+                                        }
+                                      </span>
+                                    </a>
+                                  )}
+                                </div>
+                              ),
+                            )}
 
                             <time>
                               {formatTime(
@@ -1043,32 +1315,125 @@ export function MessagesPage() {
                   handleSubmit
                 }
               >
-                <input
-                  value={draft}
-                  onChange={
-                    event =>
-                      handleDraftChange(
-                        event.target.value,
-                      )
-                  }
-                  placeholder={
-                    `Message ${otherName}`
-                  }
-                  maxLength={2000}
-                />
+                {pendingFile ? (
+                  <div className="messages-attachment-preview">
+                    <div className="messages-attachment-preview-icon">
+                      {pendingFile.type
+                        .startsWith(
+                          'image/',
+                        ) ? (
+                        <Image
+                          size={17}
+                        />
+                      ) : (
+                        <FileText
+                          size={17}
+                        />
+                      )}
+                    </div>
 
-                <button
-                  type="submit"
-                  aria-label="Send message"
-                  disabled={
-                    sending
-                    || !draft.trim()
-                  }
-                >
-                  <Send
-                    size={17}
+                    <div className="messages-attachment-preview-copy">
+                      <strong>
+                        {pendingFile.name}
+                      </strong>
+
+                      <span>
+                        {(
+                          pendingFile.size
+                          / 1024
+                          / 1024
+                        ).toFixed(1)} MB
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className="messages-attachment-remove"
+                      aria-label="Remove attachment"
+                      onClick={
+                        clearPendingFile
+                      }
+                    >
+                      <X
+                        size={15}
+                      />
+                    </button>
+                  </div>
+                ) : null}
+
+                {mediaError ? (
+                  <div
+                    className="messages-media-error"
+                    role="alert"
+                  >
+                    {mediaError}
+                  </div>
+                ) : null}
+
+                <div className="messages-composer-row">
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    className="messages-file-input"
+                    accept="image/*,video/*,audio/*,.pdf,.txt,.doc,.docx"
+                    onChange={
+                      event =>
+                        handleFileSelect(
+                          event.target
+                            .files?.[0]
+                          ?? null,
+                        )
+                    }
                   />
-                </button>
+
+                  <button
+                    type="button"
+                    className="messages-attach-button"
+                    aria-label="Attach photo, video, or file"
+                    disabled={
+                      sending
+                    }
+                    onClick={() =>
+                      fileInputRef.current
+                        ?.click()
+                    }
+                  >
+                    <Paperclip
+                      size={18}
+                    />
+                  </button>
+
+                  <input
+                    value={draft}
+                    onChange={
+                      event =>
+                        handleDraftChange(
+                          event.target.value,
+                        )
+                    }
+                    placeholder={
+                      `Message ${otherName}`
+                    }
+                    maxLength={2000}
+                  />
+
+                  <button
+                    type="submit"
+                    className="messages-send-button"
+                    aria-label="Send message"
+                    disabled={
+                      sending
+                      || (
+                        !draft.trim()
+                        && !pendingFile
+                      )
+                    }
+                  >
+                    <Send
+                      size={17}
+                    />
+                  </button>
+                </div>
               </form>
             </>
           ) : (

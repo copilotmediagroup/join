@@ -583,15 +583,18 @@ export async function sendMessage(
   conversationId: string,
   senderId: string,
   body: string,
-): Promise<void> {
+): Promise<MessageRow> {
   const trimmed =
     body.trim()
 
   if (!trimmed) {
-    return
+    throw new Error(
+      'Message body cannot be empty.',
+    )
   }
 
   const {
+    data,
     error,
   } = await supabase
     .from('messages')
@@ -605,10 +608,20 @@ export async function sendMessage(
       body:
         trimmed,
     })
+    .select(`
+      id,
+      conversation_id,
+      sender_id,
+      body,
+      created_at
+    `)
+    .single()
 
   if (error) {
     throw error
   }
+
+  return data as MessageRow
 }
 
 export async function markConversationRead(
